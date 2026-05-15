@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request a premium travel planning appointment with WanderLux.">
+  <title>Appointment Request | WanderLux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/appointment.css">
+</head>
+<body>
+  <!-- Shared site navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="../index.html" class="brand"><span class="brand-mark">WL</span><span class="brand-text">WanderLux</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">☰</button>
+      <div class="nav-links" id="mobile-menu">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="appointment.html" class="active">Appointment</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="page-main">
+    <!-- Appointment request form -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Appointment Request</p>
+          <h1>Let's Design Your Perfect Escape</h1>
+        </div>
+        <form id="appointment-form" class="floating-form glass-panel" novalidate data-reveal>
+          <div class="floating-field">
+            <input id="name" name="name" type="text" placeholder=" " required>
+            <label for="name">Full Name</label>
+            <small class="error-message"></small>
+          </div>
+          <div class="floating-field">
+            <input id="email" name="email" type="email" placeholder=" " required>
+            <label for="email">Email Address</label>
+            <small class="error-message"></small>
+          </div>
+          <div class="floating-field">
+            <input id="phone" name="phone" type="tel" placeholder=" " required>
+            <label for="phone">Phone Number</label>
+            <small class="error-message"></small>
+          </div>
+          <div class="floating-field">
+            <input id="date" name="date" type="date" placeholder=" " required>
+            <label for="date">Preferred Date</label>
+            <small class="error-message"></small>
+          </div>
+          <div class="floating-field full">
+            <textarea id="notes" name="notes" rows="5" placeholder=" " required></textarea>
+            <label for="notes">Travel Preferences / Notes</label>
+            <small class="error-message"></small>
+          </div>
+          <button type="submit" class="btn btn-ripple">Send Request</button>
+          <p id="appointment-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- Shared site footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h3>WanderLux</h3><p>Premium travel planning for modern explorers.</p></div>
+      <div><h4>Explore</h4><a href="destinations.html">Destinations</a><a href="appointment.html">Appointment</a></div>
+      <div><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div><h4>Reach Us</h4><p>hello@wanderlux.com</p><p>+1 (555) 240-9183</p></div>
+    </div>
+    <p class="copyright">© 2026 WanderLux Travel Agency.</p>
+  </footer>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/forms.js" defer></script>
+</body>
+</html>
+

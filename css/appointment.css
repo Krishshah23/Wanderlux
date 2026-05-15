@@ -1,0 +1,16 @@
+/* Appointment page form width and responsive columns */
+.floating-form {
+  max-width: 900px;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+.floating-field.full { grid-column: 1 / -1; }
+
+@media (min-width: 900px) {
+  .floating-form {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.2rem;
+  }
+}
+

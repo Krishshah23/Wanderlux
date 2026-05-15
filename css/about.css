@@ -1,0 +1,53 @@
+/* About page split layout */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.split-image img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  min-height: 360px;
+  object-fit: cover;
+}
+
+.split-text h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); }
+.split-text p { color: #c4d0e6; }
+
+/* Team showcase cards */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.team-card {
+  border-radius: 18px;
+  padding: 1rem;
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.team-card img {
+  border-radius: 14px;
+  height: 260px;
+  width: 100%;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+}
+
+.team-card p { margin: 0; color: #c6d2e8; }
+
+@media (min-width: 900px) {
+  .split-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+}
+

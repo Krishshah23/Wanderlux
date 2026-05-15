@@ -1,0 +1,340 @@
+/* Hero area */
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-top: 5.4rem;
+  background: url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=80") center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  max-width: 650px;
+  color: #d3dced;
+  font-size: clamp(1rem, 2vw, 1.16rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+.scroll-indicator {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1.5rem;
+  width: 30px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 40px;
+  display: grid;
+  place-items: start center;
+  padding-top: 0.45rem;
+}
+
+.scroll-indicator span {
+  width: 5px;
+  height: 10px;
+  border-radius: 12px;
+  background: #fff;
+  animation: scrollDot 1.4s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 0.3; }
+  70% { transform: translateY(18px); opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+/* Featured destination cards */
+.destination-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.destination-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 320px;
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.5);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.destination-card:hover img { transform: scale(1.09); }
+
+.card-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.1rem;
+  background: linear-gradient(180deg, transparent, rgba(4, 8, 17, 0.9));
+}
+
+.card-overlay h3 { margin-bottom: 0.4rem; }
+.card-overlay p { color: #d5deef; margin: 0; }
+
+/* Calculator module */
+.calculator-section {
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.03));
+}
+
+.calc-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.calc-intro h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+
+#calculator-form {
+  padding: 1.6rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.form-grid label { color: #d7e0f1; font-size: 0.9rem; margin-top: 0.55rem; }
+.form-grid input,
+.form-grid select {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(3, 8, 18, 0.6);
+  color: #fff;
+  padding: 0.72rem 0.78rem;
+  outline: 0;
+}
+
+/* Calculator output and add-on controls */
+.result-box {
+  margin-top: 1rem;
+  border: 1px solid rgba(126, 244, 195, 0.45);
+  border-radius: 14px;
+  background: rgba(12, 40, 40, 0.34);
+  color: #d3ffee;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: 0.75rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.35s ease;
+}
+
+.result-box.show { opacity: 1; transform: translateY(0); }
+
+.result-content {
+  width: 100%;
+}
+
+.result-content h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.estimate-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #d8ffec;
+}
+
+.breakdown {
+  margin: 0.65rem 0 0;
+  padding-left: 1rem;
+  color: #ccf6e7;
+  font-size: 0.92rem;
+}
+
+.addon-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 0.8rem;
+  color: #dbe4f3;
+}
+
+.addon-options label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.addon-options input[type="checkbox"] {
+  accent-color: #7ef4c3;
+}
+
+/* Planning information blocks (price chart, hours, FAQ) */
+.pricing-faq-section {
+  padding-top: clamp(3.2rem, 7vw, 5rem);
+}
+
+.info-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.price-card {
+  padding: 1.1rem;
+}
+
+.price-card h3,
+.hours-card h3,
+.faq-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.8rem;
+  min-width: 500px;
+}
+
+.price-table th,
+.price-table td {
+  text-align: left;
+  padding: 0.62rem 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d8e2f3;
+}
+
+.price-table th {
+  color: #b9eeff;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.support-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.hours-card,
+.faq-card {
+  padding: 1rem;
+}
+
+.hours-card ul {
+  list-style: none;
+  margin: 0.6rem 0 0.8rem;
+  padding: 0;
+}
+
+.hours-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.52rem 0;
+}
+
+.hours-card strong {
+  color: #dff9ee;
+  font-size: 0.9rem;
+}
+
+.faq-card details {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.65rem 0.8rem;
+  margin-top: 0.55rem;
+}
+
+.faq-card summary {
+  cursor: pointer;
+  color: #edf3ff;
+  font-weight: 600;
+}
+
+.faq-card details p {
+  margin: 0.55rem 0 0;
+  color: #c3d0e8;
+}
+
+@media (min-width: 720px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .destination-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .calc-wrapper {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.8rem;
+  }
+  .addon-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .info-layout {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 1.2rem;
+  }
+  .form-grid label:nth-of-type(1),
+  .form-grid label:nth-of-type(2) { margin-top: 0; }
+}
+

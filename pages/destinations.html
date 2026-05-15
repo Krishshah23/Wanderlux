@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore WanderLux's premium destinations and curated travel services.">
+  <title>Destinations & Services | WanderLux</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/destinations.css">
+</head>
+<body>
+  <!-- Shared site navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="../index.html" class="brand"><span class="brand-mark">WL</span><span class="brand-text">WanderLux</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">☰</button>
+      <div class="nav-links" id="mobile-menu">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html" class="active">Destinations</a>
+        <a href="appointment.html">Appointment</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- Page intro -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Destinations & Services</p>
+        <h1>Interactive Escapes Built for Every Travel Mood</h1>
+      </div>
+    </section>
+
+    <!-- Destination explorer + itinerary builder -->
+    <section class="section">
+      <div class="container">
+        <div class="feature-toolbar glass-panel" data-reveal>
+          <div class="toolbar-field">
+            <label for="search-destination">Search</label>
+            <input id="search-destination" type="search" placeholder="Search destination...">
+          </div>
+          <div class="toolbar-field">
+            <label for="filter-theme">Theme</label>
+            <select id="filter-theme">
+              <option value="all">All</option>
+              <option value="wellness">Wellness</option>
+              <option value="adventure">Adventure</option>
+              <option value="city">City</option>
+              <option value="nature">Nature</option>
+            </select>
+          </div>
+          <div class="toolbar-field">
+            <label for="sort-price">Sort by Price</label>
+            <select id="sort-price">
+              <option value="none">Default</option>
+              <option value="low">Low to High</option>
+              <option value="high">High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="experience-layout">
+          <div class="service-grid" id="service-grid">
+            <article class="service-card" data-reveal data-theme="wellness" data-price="220" data-name="Bali Serenity">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80" alt="Bali tropical resort and pool">
+            <div class="service-overlay">
+              <h3>Bali Serenity</h3>
+              <p>Wellness retreats and private villa stays.</p>
+              <p class="meta-line">$220 / day · Wellness</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-theme="adventure" data-price="340" data-name="African Safari">
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80" alt="Safari wildlife in African landscape">
+            <div class="service-overlay">
+              <h3>African Safari</h3>
+              <p>Luxury lodges and curated wildlife expeditions.</p>
+              <p class="meta-line">$340 / day · Adventure</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-theme="city" data-price="300" data-name="Paris Signature">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80" alt="Paris city view and Eiffel tower">
+            <div class="service-overlay">
+              <h3>Paris Signature</h3>
+              <p>Bespoke city tours and Michelin experiences.</p>
+              <p class="meta-line">$300 / day · City</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-theme="nature" data-price="310" data-name="Iceland Aurora">
+            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80" alt="Icelandic aurora over winter landscape">
+            <div class="service-overlay">
+              <h3>Iceland Aurora</h3>
+              <p>Glacier adventures and glass igloo nights.</p>
+              <p class="meta-line">$310 / day · Nature</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-theme="city" data-price="360" data-name="Dubai Elite">
+            <img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60f?auto=format&fit=crop&w=1200&q=80" alt="Dubai skyline and luxury architecture">
+            <div class="service-overlay">
+              <h3>Dubai Elite</h3>
+              <p>Skyline suites, yacht evenings, and desert luxe.</p>
+              <p class="meta-line">$360 / day · City</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          <article class="service-card" data-reveal data-theme="city" data-price="280" data-name="Tokyo Pulse">
+            <img src="https://images.unsplash.com/photo-1521292270410-a8c4d716d518?auto=format&fit=crop&w=1200&q=80" alt="Tokyo neon city street at night">
+            <div class="service-overlay">
+              <h3>Tokyo Pulse</h3>
+              <p>Urban culture trails with premium hospitality.</p>
+              <p class="meta-line">$280 / day · City</p>
+              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
+            </div>
+          </article>
+          </div>
+
+          <aside class="itinerary-panel glass-panel" data-reveal>
+            <h2>Your Itinerary</h2>
+            <p class="itinerary-hint">Add destinations and build your shortlist.</p>
+            <ul id="itinerary-list" aria-live="polite"></ul>
+            <div class="itinerary-summary">
+              <span>Total Picks:</span>
+              <strong id="itinerary-count">0</strong>
+            </div>
+            <button id="clear-itinerary" class="btn btn-secondary" type="button">Clear Itinerary</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared site footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h3>WanderLux</h3><p>Premium travel planning for modern explorers.</p></div>
+      <div><h4>Explore</h4><a href="destinations.html">Destinations</a><a href="appointment.html">Appointment</a></div>
+      <div><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div><h4>Reach Us</h4><p>hello@wanderlux.com</p><p>+1 (555) 240-9183</p></div>
+    </div>
+    <p class="copyright">© 2026 WanderLux Travel Agency.</p>
+  </footer>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/destinations.js" defer></script>
+</body>
+</html>
+

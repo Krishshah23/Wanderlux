@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WanderLux Travel Agency crafts premium, personalized travel experiences across the world's most stunning destinations.">
+  <meta name="keywords" content="luxury travel, premium tours, honeymoon packages, travel planner">
+  <meta name="author" content="WanderLux Travel Agency">
+  <title>WanderLux Travel Agency | Premium Travel Experiences</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <!-- Intro loader for a smoother first paint -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-core"></div>
+    <p>Curating your next escape...</p>
+  </div>
+
+  <!-- Global navigation -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="brand" aria-label="WanderLux home">
+        <span class="brand-mark">WL</span>
+        <span class="brand-text">WanderLux</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">☰</button>
+      <div class="nav-links" id="mobile-menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="pages/destinations.html">Destinations</a>
+        <a href="pages/appointment.html">Appointment</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+        <a href="#trip-calculator" class="btn btn-ripple">Plan Cost</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Luxury Tailored Journeys</p>
+        <h1>Turn Every Trip Into A Signature Experience</h1>
+        <p class="hero-subtitle">From hidden coastal villas to curated mountain retreats, WanderLux designs itineraries that feel effortless, exclusive, and unforgettable.</p>
+        <div class="hero-actions">
+          <a href="pages/destinations.html" class="btn btn-ripple">Explore Destinations</a>
+          <a href="pages/appointment.html" class="btn btn-secondary">Book a Consultation</a>
+        </div>
+      </div>
+      <a href="#featured" class="scroll-indicator" aria-label="Scroll to featured destinations">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- Featured destinations -->
+    <section class="section section-soft" id="featured">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Featured Escapes</p>
+          <h2>Handpicked Destinations Loved by Premium Travelers</h2>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=80" alt="Santorini cliffside white architecture">
+            <div class="card-overlay">
+              <h3>Santorini, Greece</h3>
+              <p>Sunset cruises, cave suites, and private culinary tours.</p>
+            </div>
+          </article>
+          <article class="destination-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Maldives turquoise sea and overwater villas">
+            <div class="card-overlay">
+              <h3>Maldives</h3>
+              <p>Overwater villas, wellness rituals, and coral lagoons.</p>
+            </div>
+          </article>
+          <article class="destination-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1200&q=80" alt="Swiss Alps mountain village and snow peaks">
+            <div class="card-overlay">
+              <h3>Swiss Alps</h3>
+              <p>Luxury chalets, panoramic railways, and alpine adventures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing reference + support info -->
+    <section class="section section-soft pricing-faq-section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Before You Calculate</p>
+          <h2>Destination Price Chart, Open Hours & FAQ</h2>
+        </div>
+
+        <div class="info-layout">
+          <article class="price-card glass-panel" data-reveal>
+            <h3>Destination Price Chart</h3>
+            <p>Starting per traveler/day rates for planning reference.</p>
+            <div class="table-wrap">
+              <table class="price-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Style</th>
+                    <th scope="col">Starting Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Santorini</td><td>Luxury Island</td><td>$340/day</td></tr>
+                  <tr><td>Maldives</td><td>Ultra Beach</td><td>$480/day</td></tr>
+                  <tr><td>Swiss Alps</td><td>Premium Mountain</td><td>$400/day</td></tr>
+                  <tr><td>Bali</td><td>Wellness Retreat</td><td>$260/day</td></tr>
+                  <tr><td>African Safari</td><td>Adventure Luxury</td><td>$340/day</td></tr>
+                  <tr><td>Paris</td><td>City Signature</td><td>$300/day</td></tr>
+                  <tr><td>Iceland</td><td>Nature Expedition</td><td>$310/day</td></tr>
+                  <tr><td>Dubai</td><td>Elite Urban</td><td>$360/day</td></tr>
+                  <tr><td>Tokyo</td><td>Modern Culture</td><td>$280/day</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="support-stack">
+            <article class="hours-card glass-panel" data-reveal>
+              <h3>Open Hours</h3>
+              <ul>
+                <li><span>Mon - Fri</span><strong>9:00 AM - 8:00 PM</strong></li>
+                <li><span>Saturday</span><strong>10:00 AM - 6:00 PM</strong></li>
+                <li><span>Sunday</span><strong>11:00 AM - 4:00 PM</strong></li>
+              </ul>
+              <p>24/7 concierge support is available for active bookings.</p>
+            </article>
+
+            <article class="faq-card glass-panel" data-reveal>
+              <h3>FAQs</h3>
+              <details>
+                <summary>Is flight booking mandatory in the package?</summary>
+                <p>No. You can include or exclude flights in the calculator and while booking.</p>
+              </details>
+              <details>
+                <summary>Can I customize activities after booking?</summary>
+                <p>Yes, your dedicated concierge can personalize activities before departure.</p>
+              </details>
+              <details>
+                <summary>Are the displayed prices final?</summary>
+                <p>These are starting estimates. Final pricing depends on dates, availability, and requests.</p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive trip estimate -->
+    <section class="section calculator-section" id="trip-calculator">
+      <div class="container calc-wrapper" data-reveal>
+        <div class="calc-intro">
+          <p class="eyebrow">Trip Cost Calculator</p>
+          <h2>Estimate Your Premium Journey Instantly</h2>
+          <p>Get a quick budget estimate based on destination, stay duration, travel companions, and travel style.</p>
+        </div>
+        <form id="calculator-form" class="glass-panel" novalidate>
+          <div class="form-grid">
+            <label for="destination">Destination</label>
+            <select id="destination" required>
+              <option value="">Choose destination</option>
+              <option value="santorini">Santorini</option>
+              <option value="maldives">Maldives</option>
+              <option value="swiss">Swiss Alps</option>
+              <option value="bali">Bali</option>
+              <option value="africa">African Safari</option>
+              <option value="paris">Paris</option>
+              <option value="iceland">Iceland</option>
+              <option value="dubai">Dubai</option>
+              <option value="tokyo">Tokyo</option>
+            </select>
+
+            <label for="travelers">Travelers</label>
+            <input id="travelers" type="number" min="1" max="20" placeholder="2" required>
+
+            <label for="days">Days</label>
+            <input id="days" type="number" min="1" max="30" placeholder="5" required>
+
+            <label for="style">Travel Style</label>
+            <select id="style" required>
+              <option value="">Select style</option>
+              <option value="classic">Classic</option>
+              <option value="luxury">Luxury</option>
+              <option value="ultra">Ultra Luxury</option>
+            </select>
+
+            <label for="season">Season</label>
+            <select id="season" required>
+              <option value="">Select season</option>
+              <option value="off">Off-Season</option>
+              <option value="regular">Regular</option>
+              <option value="peak">Peak Season</option>
+            </select>
+          </div>
+          <div class="addon-options" role="group" aria-label="Additional services">
+            <label><input type="checkbox" id="flights"> Include Flights</label>
+            <label><input type="checkbox" id="insurance"> Include Travel Insurance</label>
+          </div>
+          <button type="submit" class="btn btn-ripple calc-btn">Calculate Estimate</button>
+          <div id="calc-result" class="result-box" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>WanderLux</h3>
+        <p>Crafting extraordinary travel stories with premium planning and concierge-level support.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="pages/destinations.html">Destinations</a>
+        <a href="pages/appointment.html">Appointment</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="pages/about.html">About Us</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <p>hello@wanderlux.com</p>
+        <p>+1 (555) 240-9183</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 WanderLux Travel Agency. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</body>
+</html>
