@@ -1,53 +1,222 @@
-/* About page split layout */
-.split-layout {
+/* ==========================================================================
+   About page. Uses the shared tokens and components; everything here is
+   scoped to .about-* blocks so it never restyles shared components.
+   Desktop layouts sit on the 12-column grid; below 901px they stack.
+   ========================================================================== */
+
+/* Small text links get a larger invisible hit area (44px touch targets)
+   without moving the underline away from the text. */
+.about-beliefs .link,
+.about-close .link {
+  position: relative;
+  font-weight: 500;
+}
+.about-beliefs .link::after,
+.about-close .link::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
+
+/* ---------- Hero ---------- */
+/* Both caption lines are longer than a place name, so on phones the second
+   one drops below the first instead of squeezing both into narrow columns. */
+.about-hero .page-hero__caption {
+  flex-wrap: wrap;
+  row-gap: 0.2rem;
+}
+
+/* ---------- Story spread ---------- */
+.about-story__grid { row-gap: var(--space-xl); }
+
+.about-story__text h2 { max-width: 12ch; }
+.about-story__prose { margin-top: var(--space-l); }
+.about-story__prose .lead { max-width: 34ch; }
+.about-story__prose p:not(.lead) { color: var(--slate); max-width: 46ch; }
+
+/* The founding rule is the page's signature: set large, like a pull quote. */
+.about-story__rule {
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--line-strong);
+}
+.about-story__rule blockquote { margin: 0; }
+.about-story__rule blockquote p {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.about-story__rule figcaption {
+  margin-top: var(--space-m);
+  max-width: 52ch;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+
+@media (min-width: 901px) {
+  .about-story__text { grid-column: 1 / span 5; grid-row: 1; }
+  .about-story__lead { grid-column: 7 / -1; grid-row: 1 / span 2; }
+  /* The smaller photo steps in from the edge so the two frames don't line up. */
+  .about-story__second { grid-column: 2 / span 4; grid-row: 2; align-self: end; }
+  .about-story__rule {
+    grid-column: 1 / span 10;
+    grid-row: 3;
+    margin-top: var(--space-xl);
+  }
+}
+
+@media (max-width: 900px) {
+  .about-story__text,
+  .about-story__lead,
+  .about-story__second,
+  .about-story__rule { grid-column: 1 / -1; }
+  /* On tablets the two photos stay a staggered pair instead of two
+     full-width slabs; on phones both simply fill the column. */
+  .about-story__lead { width: min(100%, 34rem); }
+  .about-story__second { width: min(100%, 26rem); justify-self: end; }
+}
+
+/* ---------- What we believe ---------- */
+.about-beliefs__head { align-self: start; }
+.about-beliefs__intro {
+  margin-top: var(--space-m);
+  max-width: 28ch;
+  color: var(--foam);
+}
+
+.about-beliefs__list {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) clamp(1.5rem, 3vw, 3rem);
 }
 
-.split-image img {
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  min-height: 360px;
-  object-fit: cover;
+.about-belief {
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line-light);
+}
+.about-belief__title { max-width: 16ch; margin-bottom: var(--space-s); }
+.about-belief p { color: var(--foam); max-width: 40ch; }
+.about-belief p + p { margin-top: var(--space-s); }
+.about-belief .link { color: var(--salt); }
+
+/* Wide screens: the heading sits beside the principles and stays in view
+   while they scroll past. Narrower screens stack it on top, so the two
+   text columns keep a comfortable line length. */
+@media (min-width: 1200px) {
+  .about-beliefs__head {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-l));
+  }
+  .about-beliefs__list { grid-column: 6 / -1; }
 }
 
-.split-text h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); }
-.split-text p { color: #c4d0e6; }
+@media (max-width: 1199px) {
+  .about-beliefs__head,
+  .about-beliefs__list { grid-column: 1 / -1; }
+  .about-beliefs__head { margin-bottom: var(--space-l); }
+}
 
-/* Team showcase cards */
-.team-grid {
+/* Offset the right-hand column so the four principles read as a spread, not a grid of cards. */
+@media (min-width: 901px) {
+  .about-belief:nth-child(even) { margin-top: var(--space-2xl); }
+}
+
+@media (max-width: 640px) {
+  .about-beliefs__list { grid-template-columns: 1fr; gap: var(--space-l); }
+}
+
+/* ---------- The planners (a contributors page) ---------- */
+.about-team__list { border-bottom: 1px solid var(--line); }
+
+.about-planner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: var(--space-m);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--line);
 }
 
-.team-card {
-  border-radius: 18px;
-  padding: 1rem;
-  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.about-planner__portrait { grid-column: 1 / span 2; align-self: start; }
+.about-planner__who { grid-column: 4 / span 4; }
+.about-planner__quote { grid-column: 8 / -1; margin: 0; }
+
+.about-planner__name { font-size: var(--step-2); }
+.about-planner__role { margin-top: 0.35rem; color: var(--slate); }
+
+/* "Knows best: Paris, Santorini" on one line; the commas come from CSS
+   so the list items stay clean place names. */
+.about-planner__known {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4em;
+  margin-top: var(--space-m);
+  font-weight: 600;
+}
+.about-planner__places { display: flex; flex-wrap: wrap; font-weight: 400; }
+.about-planner__places li + li::before { content: ",\00a0"; }
+.about-planner__places li:last-child:not(:first-child)::before { content: "\00a0 and\00a0 "; }
+
+.about-planner__last {
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--slate);
 }
 
-.team-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-soft);
+.about-planner__quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.95rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  max-width: 26ch;
 }
 
-.team-card img {
-  border-radius: 14px;
-  height: 260px;
-  width: 100%;
-  object-fit: cover;
-  margin-bottom: 0.75rem;
+@media (max-width: 900px) {
+  .about-planner { grid-template-columns: 7rem minmax(0, 1fr); }
+  .about-planner__portrait { grid-column: 1; }
+  .about-planner__who { grid-column: 2; }
+  .about-planner__quote { grid-column: 1 / -1; }
 }
 
-.team-card p { margin: 0; color: #c6d2e8; }
-
-@media (min-width: 900px) {
-  .split-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .team-grid { grid-template-columns: repeat(3, 1fr); }
+/* ---------- Closing note from the founder ---------- */
+.about-close__quote blockquote { margin: 0; }
+.about-close__quote blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-indent: -0.4em; /* hangs the opening quote mark in the margin */
+}
+.about-close__quote figcaption {
+  margin-top: var(--space-m);
+  font-weight: 600;
 }
 
+.about-close__note {
+  margin-top: var(--space-xl);
+  max-width: 40ch;
+  color: var(--slate);
+}
+
+.about-close__actions {
+  --cluster-gap: var(--space-m) var(--space-l);
+  margin-top: var(--space-m);
+}
+
+@media (min-width: 901px) {
+  .about-close__media { grid-column: 1 / span 5; }
+  .about-close__body { grid-column: 7 / -1; align-self: center; }
+}
+
+@media (max-width: 900px) {
+  .about-close__media,
+  .about-close__body { grid-column: 1 / -1; }
+  .about-close__media { margin-bottom: var(--space-l); }
+  /* A shorter frame on phones so the quote is not pushed far below. */
+  .about-close__media .media { aspect-ratio: 4 / 3; }
+  .about-close__quote blockquote p { text-indent: 0; }
+}

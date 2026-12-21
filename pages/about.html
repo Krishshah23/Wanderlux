@@ -57,44 +57,223 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <!-- Brand story -->
-    <section class="section">
-      <div class="container split-layout">
-        <div class="split-image" data-reveal>
-          <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1200&q=80" alt="Travel team planning around map">
+    <!-- Hero: a calm photo of a lake we don't sell, so the caption says so. -->
+    <section class="page-hero about-hero" aria-labelledby="page-title">
+      <div class="page-hero__media">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2400&q=80"
+             srcset="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80 1200w,
+                     https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=80 1800w,
+                     https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" width="2400" height="1602"
+             alt="The bow of a wooden rowing boat pointing across a green mountain lake toward rocky peaks"
+             data-parallax="0.6" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="page-hero__inner">
+          <h1 class="page-hero__title" id="page-title" data-split="hero">We only plan trips to places we know</h1>
+          <p class="page-hero__intro">WanderLux is a small team of planners in New York. We plan trips to nine places, and whoever plans yours has been there in the last two years.</p>
         </div>
-        <div class="split-text" data-reveal>
-          <p class="eyebrow">About WanderLux</p>
-          <h1>Where Luxury Meets Personalization</h1>
-          <p>We started WanderLux to remove planning stress and elevate every detail of travel. Our concierge team crafts journeys with insider access, thoughtful pacing, and experiences designed around you.</p>
-          <p>From solo escapes to family celebrations, we blend local expertise with world-class hospitality partners to create unforgettable itineraries.</p>
+        <p class="page-hero__caption caption"><span>Early on a mountain lake, on a planner’s day off</span><span>Not one of our nine places</span></p>
+      </div>
+    </section>
+
+    <!-- Story: text and two photos in an asymmetric spread, closed by the rule itself. -->
+    <section class="section about-story" aria-labelledby="story-title">
+      <div class="container grid-12 about-story__grid">
+        <div class="about-story__text">
+          <h2 id="story-title" data-split>It started at a hotel concierge desk</h2>
+          <div class="prose about-story__prose">
+            <p class="lead">Amelia Stone spent nine years at hotel concierge desks in New York. The question she heard most wasn’t where to eat. It was why a travel agent had promised an ocean view from a room over the parking lot.</p>
+            <p>The answer was nearly always the same: the person who sold the trip had never been. In 2014 Amelia opened WanderLux in a two-desk office in Midtown to fix exactly that, with one rule written on the first page of the planner handbook.</p>
+            <p>The rule has a cost. It’s why we plan nine places and not ninety, and why every planner spends about six weeks a year on the road, sleeping in the hotels we book, eating where we send people and walking the routes we write.</p>
+          </div>
+        </div>
+
+        <figure class="about-story__lead">
+          <div class="media media--4x5" data-reveal="clip">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&h=1250&q=80"
+                 srcset="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&h=875&q=80 700w,
+                         https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&h=1250&q=80 1000w,
+                         https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&h=1750&q=80 1400w"
+                 sizes="(min-width: 901px) 45vw, (min-width: 560px) 34rem, 100vw" width="1000" height="1250" loading="lazy"
+                 alt="A paper map spread on a desk with a field notebook, a pencil, a camera and an orange backpack">
+          </div>
+          <figcaption class="caption"><span>Field notes from a site visit, filed in New York</span></figcaption>
+        </figure>
+
+        <figure class="about-story__second">
+          <div class="media media--16x10">
+            <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=900&h=563&q=80"
+                 srcset="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=600&h=375&q=80 600w,
+                         https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=900&h=563&q=80 900w,
+                         https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1200&h=750&q=80 1200w"
+                 sizes="(min-width: 901px) 30vw, (min-width: 450px) 26rem, 100vw" width="900" height="563" loading="lazy"
+                 alt="Sunset seen through an airplane window, with the wing over a darkening city">
+          </div>
+          <figcaption class="caption"><span>About six weeks a year are spent on the road</span></figcaption>
+        </figure>
+
+        <figure class="about-story__rule">
+          <blockquote>
+            <p>No planner sells a place they haven’t been to in the last two years.</p>
+          </blockquote>
+          <figcaption>Page one of the planner handbook, unchanged since 2014. Today there are twelve of us, and we have planned 1,240 trips, all to the same nine places.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Beliefs: four principles as staggered text columns, not numbered and not cards. -->
+    <section class="section section--dark about-beliefs" aria-labelledby="beliefs-title">
+      <div class="container grid-12">
+        <header class="about-beliefs__head">
+          <h2 id="beliefs-title" data-split>What we believe</h2>
+          <p class="about-beliefs__intro">Four principles decide how we work, and what we turn down.</p>
+        </header>
+
+        <ul class="about-beliefs__list" role="list">
+          <li class="about-belief">
+            <h3 class="about-belief__title">We go first</h3>
+            <p>Before a hotel goes on an itinerary, one of us has slept there, had breakfast there and asked for a room change at 11 p.m. to see how it’s handled. Every place is revisited at least once every two years.</p>
+          </li>
+          <li class="about-belief">
+            <h3 class="about-belief__title">One planner from first call to flight home</h3>
+            <p>The person on your first call books your rooms, answers your messages while you’re away and checks in when you land. No handoffs and no ticket numbers.</p>
+          </li>
+          <li class="about-belief">
+            <h3 class="about-belief__title">Fewer places, known well</h3>
+            <p>We plan trips to nine places, on purpose: Santorini, the Maldives, the Swiss Alps, Bali, the Serengeti, Paris, Iceland, Dubai and Tokyo. Saying no to a tenth is how we keep knowing which rooms face the caldera and which ferries run late in May.</p>
+          </li>
+          <li class="about-belief">
+            <h3 class="about-belief__title">Prices you can check</h3>
+            <p>Our planning fee is 8% of the stay and shows as its own line in the cost estimator. There are no hidden markups on rooms, flights or transfers: the fee is the only thing we add.</p>
+            <p><a class="link" href="../index.html#trip-calculator">Open the cost estimator</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Team: a contributors page. One row per planner, hairlines between them. -->
+    <section class="section about-team" aria-labelledby="team-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-head__title" id="team-title" data-split>The people who plan your trip</h2>
+          <p class="section-head__intro">Four of our twelve planners. Each has been to every place listed under their name within the last two years.</p>
+        </header>
+
+        <div class="about-team__list">
+          <article class="about-planner">
+            <div class="media media--4x5 about-planner__portrait">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&crop=faces&w=240&h=300&q=80"
+                   srcset="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&crop=faces&w=240&h=300&q=80 240w,
+                           https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&crop=faces&w=480&h=600&q=80 480w"
+                   sizes="(min-width: 901px) 200px, 112px" width="240" height="300" loading="lazy"
+                   alt="Portrait of Amelia Stone, smiling, outdoors in evening light">
+            </div>
+            <div class="about-planner__who">
+              <h3 class="about-planner__name">Amelia Stone</h3>
+              <p class="about-planner__role">Founder and planner</p>
+              <div class="about-planner__known">
+                <p>Knows best:</p>
+                <ul class="about-planner__places" role="list"><li>Paris</li><li>Santorini</li></ul>
+              </div>
+              <p class="about-planner__last">Last visit: Paris, September 2026</p>
+            </div>
+            <blockquote class="about-planner__quote"><p>“I still take the first call for most honeymoons. Old concierge habit.”</p></blockquote>
+          </article>
+
+          <article class="about-planner">
+            <div class="media media--4x5 about-planner__portrait">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&crop=faces&w=240&h=300&q=80"
+                   srcset="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&crop=faces&w=240&h=300&q=80 240w,
+                           https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&crop=faces&w=480&h=600&q=80 480w"
+                   sizes="(min-width: 901px) 200px, 112px" width="240" height="300" loading="lazy"
+                   alt="Portrait of Tom Hollis, wearing glasses and a green polo shirt">
+            </div>
+            <div class="about-planner__who">
+              <h3 class="about-planner__name">Tom Hollis</h3>
+              <p class="about-planner__role">Senior planner</p>
+              <div class="about-planner__known">
+                <p>Knows best:</p>
+                <ul class="about-planner__places" role="list"><li>Serengeti</li><li>Swiss Alps</li></ul>
+              </div>
+              <p class="about-planner__last">Last visit: Serengeti, August 2026</p>
+            </div>
+            <blockquote class="about-planner__quote"><p>“Out there the weather and the animals set the schedule, so I always build in a spare day.”</p></blockquote>
+          </article>
+
+          <article class="about-planner">
+            <div class="media media--4x5 about-planner__portrait">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces&w=240&h=300&q=80"
+                   srcset="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces&w=240&h=300&q=80 240w,
+                           https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces&w=480&h=600&q=80 480w"
+                   sizes="(min-width: 901px) 200px, 112px" width="240" height="300" loading="lazy"
+                   alt="Portrait of Amara Okafor, with short natural hair and a white collar">
+            </div>
+            <div class="about-planner__who">
+              <h3 class="about-planner__name">Amara Okafor</h3>
+              <p class="about-planner__role">Planner</p>
+              <div class="about-planner__known">
+                <p>Knows best:</p>
+                <ul class="about-planner__places" role="list"><li>Iceland</li><li>Dubai</li></ul>
+              </div>
+              <p class="about-planner__last">Last visit: Iceland, March 2026</p>
+            </div>
+            <blockquote class="about-planner__quote"><p>“In Iceland I plan around the light, not the map. In December you get about five good hours.”</p></blockquote>
+          </article>
+
+          <article class="about-planner">
+            <div class="media media--4x5 about-planner__portrait">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=240&h=300&q=80"
+                   srcset="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=240&h=300&q=80 240w,
+                           https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=480&h=600&q=80 480w"
+                   sizes="(min-width: 901px) 200px, 112px" width="240" height="300" loading="lazy"
+                   alt="Portrait of Daniel Reyes, smiling, in a white T-shirt">
+            </div>
+            <div class="about-planner__who">
+              <h3 class="about-planner__name">Daniel Reyes</h3>
+              <p class="about-planner__role">Planner</p>
+              <div class="about-planner__known">
+                <p>Knows best:</p>
+                <ul class="about-planner__places" role="list"><li>Tokyo</li><li>Bali</li><li>Maldives</li></ul>
+              </div>
+              <p class="about-planner__last">Last visit: Tokyo, November 2026</p>
+            </div>
+            <blockquote class="about-planner__quote"><p>“Tokyo is easy to overplan. I leave every second evening empty, on purpose.”</p></blockquote>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Team showcase -->
-    <section class="section section-soft">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Our Team</p>
-          <h2>Experts Who Curate Every Moment</h2>
-        </div>
-        <div class="team-grid">
-          <article class="team-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Founder portrait">
-            <h3>Amelia Stone</h3>
-            <p>Founder & Chief Travel Strategist</p>
-          </article>
-          <article class="team-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Experience designer portrait">
-            <h3>Noah Brooks</h3>
-            <p>Luxury Experience Designer</p>
-          </article>
-          <article class="team-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80" alt="Client concierge portrait">
-            <h3>Olivia Chen</h3>
-            <p>Client Concierge Lead</p>
-          </article>
+    <!-- Closing: a word from the founder and the one call to action on the page.
+         The photo is one of the nine places, so the page ends on somewhere we sell. -->
+    <section class="section section--mist about-close" aria-labelledby="close-title">
+      <div class="container grid-12">
+        <figure class="about-close__media">
+          <div class="media media--4x5" data-reveal="clip">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&h=1250&q=80"
+                 srcset="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&h=875&q=80 700w,
+                         https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&h=1250&q=80 1000w,
+                         https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&h=1750&q=80 1400w"
+                 sizes="(min-width: 901px) 38vw, 100vw" width="1000" height="1250" loading="lazy"
+                 alt="Whitewashed walls, potted flowers and steps leading down to the deep blue caldera of Santorini"
+                 data-parallax="0.5">
+          </div>
+          <figcaption class="caption"><span>Above the caldera, Santorini</span><span class="coords">36.42°N 25.43°E</span></figcaption>
+        </figure>
+
+        <div class="about-close__body">
+          <h2 class="sr-only" id="close-title">A note from our founder</h2>
+          <figure class="about-close__quote">
+            <blockquote>
+              <p>“Anyone can book a hotel room. What you pay us for is a planner who has slept in it, and who picks up the phone when the ferry is late.”</p>
+            </blockquote>
+            <figcaption>Amelia Stone, founder</figcaption>
+          </figure>
+          <p class="about-close__note">A first call takes about 30 minutes. If we don’t know the place you have in mind well enough, we’ll tell you so.</p>
+          <div class="cluster about-close__actions">
+            <a class="btn btn--primary" href="appointment.html">Book a consultation</a>
+            <a class="link" href="destinations.html">See the nine places</a>
+          </div>
         </div>
       </div>
     </section>
