@@ -12,6 +12,8 @@ const PHONE_PATTERN = /^[0-9+\-\s()]{7,20}$/;
 // Returns the error message for one control, or "" when it is valid.
 function fieldMessage(field) {
   const value = field.value.trim();
+  // Typing "e" or "--" into a number field leaves value "" but sets badInput.
+  if (field.validity && field.validity.badInput) return "Enter a whole number.";
   if (field.required && !value) {
     return field.dataset.msgRequired || "This field is required.";
   }
@@ -19,14 +21,17 @@ function fieldMessage(field) {
   if (field.type === "email" && !EMAIL_PATTERN.test(value)) {
     return "Enter an email address like name@example.com.";
   }
-  if ((field.type === "tel" || field.name === "phone") && !PHONE_PATTERN.test(value)) {
-    return "Enter a phone number using 7 to 20 digits, spaces or + - ( ).";
+  if ((field.type === "tel" || field.name === "phone")
+      && (!PHONE_PATTERN.test(value) || value.replace(/\D/g, "").length < 7)) {
+    return "Enter a phone number with at least 7 digits. Spaces and + - ( ) are fine.";
   }
   if (field.type === "date" && field.min && value < field.min) {
     return "Choose today or a later date.";
   }
   if (field.type === "number") {
     const n = Number(value);
+    const wholeOnly = !field.step || field.step === "1";
+    if (Number.isNaN(n) || (wholeOnly && !Number.isInteger(n))) return "Enter a whole number.";
     if (field.min !== "" && n < Number(field.min)) return `Enter ${field.min} or more.`;
     if (field.max !== "" && n > Number(field.max)) return `Enter ${field.max} or fewer.`;
   }
@@ -72,8 +77,13 @@ function attachValidation(formId, feedbackId, successMessage) {
     });
   });
 
+  // After a successful send the form is empty again. A second click on Send
+  // would otherwise replace the confirmation with "Check the highlighted fields".
+  form.addEventListener("input", () => { delete form.dataset.sent; });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (form.dataset.sent) return;
     const all = fields();
     const results = all.map((field) => validateField(field));
     const firstInvalid = all[results.indexOf(false)];
@@ -91,6 +101,7 @@ function attachValidation(formId, feedbackId, successMessage) {
     feedback.classList.add("is-success");
     form.reset();
     all.forEach((field) => { clearField(field); delete field.dataset.touched; });
+    form.dataset.sent = "true";
     form.dispatchEvent(new CustomEvent("wl:submitted", { detail: data }));
   });
 }

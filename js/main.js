@@ -7,7 +7,17 @@
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   const SplitText = window.SplitText;
-  const canAnimate = !prefersReducedMotion && Boolean(gsap && ScrollTrigger);
+  // The head script adds "no-motion" if this file took longer than 2.5 s to run.
+  // By then the content has been revealed, so do not hide it again to animate it.
+  const canAnimate = !prefersReducedMotion && Boolean(gsap && ScrollTrigger)
+    && !root.classList.contains("no-motion");
+
+  // "#caf%C3%A9" -> "café". A malformed hash such as "#%E0%A4%A" would make
+  // decodeURIComponent throw, so fall back to the raw text.
+  const idFromHash = (hash) => {
+    const raw = String(hash || "").replace(/^#/, "");
+    try { return decodeURIComponent(raw); } catch { return raw; }
+  };
 
   const header = document.querySelector(".site-header");
   const headerOffset = () => (header ? header.offsetHeight : 0) + 16;
@@ -17,6 +27,7 @@
     motion: canAnimate,
     reduceMotion: prefersReducedMotion,
     lenis: null,
+    idFromHash,
 
     // Scrolls to an element (or selector) below the fixed header.
     scrollTo(target, options = {}) {
@@ -214,7 +225,7 @@
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
     const url = new URL(link.href, window.location.href);
     if (url.pathname !== window.location.pathname || !url.hash || url.hash === "#") return;
-    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    const target = document.getElementById(idFromHash(url.hash));
     if (!target) return;
     event.preventDefault();
     WL.scrollTo(target, { focus: target.tabIndex >= 0 || target.id === "main" });
@@ -297,7 +308,9 @@
     if (splitTargets.length) {
       const fontsReady = Promise.race([
         document.fonts ? document.fonts.ready : Promise.resolve(),
-        new Promise((resolve) => window.setTimeout(resolve, 1500)),
+        // Budget counted from navigation start, not from when this file ran,
+        // so a slow font never keeps the headline hidden past about 1.2 s.
+        new Promise((resolve) => window.setTimeout(resolve, Math.max(0, 1200 - performance.now()))),
       ]);
       fontsReady.then(() => {
         splitTargets.forEach((el) => {
@@ -330,7 +343,7 @@
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
       if (window.location.hash) {
-        const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        const target = document.getElementById(idFromHash(window.location.hash));
         if (target) WL.scrollTo(target, { immediate: true });
       }
     });

@@ -259,7 +259,7 @@
 
   // ---------- Arriving at a place (destinations.html#bali) ----------
   function showTarget({ immediate }) {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = WL.idFromHash(window.location.hash); // safe for malformed hashes
     const card = id && document.getElementById(id);
     if (!card || !card.classList.contains("dest-card") || card.hidden) return;
     WL.scrollTo(card, { immediate, offset: -stickyOffset() });

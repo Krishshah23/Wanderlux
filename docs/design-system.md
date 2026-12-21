@@ -132,9 +132,15 @@ Status line: `<p id="…-feedback" class="form-feedback" role="status" aria-live
 `js/forms.js` exposes `attachValidation(formId, feedbackId, successMessage)` and already wires
 `#appointment-form`/`#appointment-feedback` and `#contact-form`/`#contact-feedback`. It validates
 every enabled input/select/textarea (not checkboxes): `required` (message from `data-msg-required`),
-email format, phone (`type="tel"` or `name="phone"`, 7–20 of digits `+ - ( )` and spaces), date
-`min`, number `min`/`max`. On a valid submit it shows the success message, resets the form and fires
+email format, phone (`type="tel"` or `name="phone"`: 7–20 characters of digits `+ - ( )` and
+spaces, with at least 7 digits), date `min`, number (whole numbers unless `step` says otherwise,
+`min`/`max`, and input the browser could not read). On a valid submit it shows the success message,
+resets the form, marks it as sent (a second Send does nothing until a field changes) and fires
 `wl:submitted` on the form with `detail` = the submitted values.
+
+Forms that need JavaScript (`#hero-planner`, `#calculator-form`, `#appointment-form`,
+`#contact-form`) are hidden when it is off. Put a `<p class="nojs-only">` with the phone number and
+email next to each one; it shows only when JavaScript is off.
 
 ### 6.3 Chips and tags
 Filter chip: `<button class="chip" type="button" aria-pressed="true">All</button>`.

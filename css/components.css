@@ -25,6 +25,21 @@
   backdrop-filter: none;
 }
 
+/* A soft dark band behind the transparent header keeps the light nav text
+   readable over bright skies (4.5:1 or more on every hero photo). */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(14, 35, 38, 0.72), rgba(14, 35, 38, 0.35) 70%, rgba(14, 35, 38, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.site-header--overlay:not(.is-scrolled)::before { opacity: 1; }
+.menu-open .site-header::before { opacity: 0; }
+
 .site-header.is-hidden { transform: translateY(-100%); }
 
 .menu-open .site-header {
@@ -356,6 +371,13 @@
   border-bottom-color: var(--error);
   box-shadow: 0 1px 0 0 var(--error);
 }
+/* Focus must still be visible on a field that is showing an error. */
+.field.is-invalid input:focus-visible,
+.field.is-invalid select:focus-visible,
+.field.is-invalid textarea:focus-visible {
+  border-bottom-color: var(--abyss);
+  box-shadow: 0 3px 0 0 var(--abyss);
+}
 
 .field-error {
   min-height: 1.25em;
@@ -495,6 +517,7 @@
 .on-dark .accordion { border-color: var(--line-light); }
 
 .accordion > summary {
+  text-wrap: balance;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -704,6 +727,13 @@
 .drawer__body { flex: 1; overflow-y: auto; padding: var(--space-m); overscroll-behavior: contain; }
 .drawer__foot { padding: var(--space-m); border-top: 1px solid var(--line); display: grid; gap: var(--space-s); }
 
+/* Short viewports (a phone in landscape, or 400% zoom): scroll the whole drawer
+   so the footer buttons never cover the list. */
+@media (max-height: 500px) {
+  .drawer { overflow-y: auto; overscroll-behavior: contain; }
+  .drawer__body { flex: none; overflow: visible; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
@@ -767,6 +797,7 @@
   text-align: center;
   margin: clamp(1rem, 3vw, 2.5rem) 0 -0.1em;
   user-select: none;
+  pointer-events: none; /* decorative; it overlaps the credit links above */
 }
 
 .site-footer__base {
@@ -831,3 +862,13 @@
 .mobile-menu :focus-visible,
 .site-header--overlay:not(.is-scrolled) :focus-visible,
 .menu-open .site-header :focus-visible { outline-color: var(--marigold); }
+
+/* ---------- Without JavaScript ----------
+   These forms validate and respond in JavaScript only. Without it they would
+   submit to the page URL, so hide them and offer phone and email instead. */
+.nojs-only { display: none; }
+html:not(.js) .nojs-only { display: block; }
+html:not(.js) #hero-planner,
+html:not(.js) #calculator-form,
+html:not(.js) #appointment-form,
+html:not(.js) #contact-form { display: none; }

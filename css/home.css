@@ -643,3 +643,8 @@ ol.process__steps {
   .atlas__row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
   .calc__rules div { grid-template-columns: 7rem minmax(0, 1fr); }
 }
+
+/* Without JavaScript the ticket cannot calculate; the intro shows phone and email instead. */
+html:not(.js) .ticket { display: none; }
+.calc__nojs { margin-top: var(--space-m); max-width: 40ch; }
+.calc__nojs a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
