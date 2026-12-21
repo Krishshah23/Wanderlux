@@ -2,46 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WanderLux Travel Agency crafts premium, personalized travel experiences across the world's most stunning destinations.">
-  <meta name="keywords" content="luxury travel, premium tours, honeymoon packages, travel planner">
-  <meta name="author" content="WanderLux Travel Agency">
-  <title>WanderLux Travel Agency | Premium Travel Experiences</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WanderLux | Private journeys planned by people who have been there</title>
+  <meta name="description" content="WanderLux plans private journeys to nine places our planners know well, from Santorini to the Serengeti. Tell us how you like to travel and we handle the rest.">
+  <meta name="theme-color" content="#123a3e">
+  <meta property="og:title" content="WanderLux | Private journeys planned by people who have been there">
+  <meta property="og:description" content="WanderLux plans private journeys to nine places our planners know well, from Santorini to the Serengeti. Tell us how you like to travel and we handle the rest.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("motion-ready"))c.add("no-motion")},2500);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <!-- Intro loader for a smoother first paint -->
-  <div id="page-loader" aria-hidden="true">
-    <div class="loader-core"></div>
-    <p>Curating your next escape...</p>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Global navigation -->
-  <header class="site-header" id="top">
-    <nav class="navbar container" aria-label="Primary navigation">
-      <a href="index.html" class="brand" aria-label="WanderLux home">
-        <span class="brand-mark">WL</span>
-        <span class="brand-text">WanderLux</span>
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">☰</button>
-      <div class="nav-links" id="mobile-menu">
-        <a href="index.html" class="active">Home</a>
-        <a href="pages/destinations.html">Destinations</a>
-        <a href="pages/appointment.html">Appointment</a>
-        <a href="pages/about.html">About</a>
-        <a href="pages/contact.html">Contact</a>
-        <a href="#trip-calculator" class="btn btn-ripple">Plan Cost</a>
-      </div>
-    </nav>
+  <header class="site-header site-header--overlay">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html" aria-label="WanderLux home">WanderLux</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/destinations.html">Destinations</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm site-header__cta" href="pages/appointment.html">Book a consultation</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" inert>
+    <ul class="mobile-menu__links">
+      <li><a href="index.html" style="--i:0" aria-current="page">Home</a></li>
+      <li><a href="pages/destinations.html" style="--i:1">Destinations</a></li>
+      <li><a href="pages/about.html" style="--i:2">About</a></li>
+      <li><a href="pages/contact.html" style="--i:3">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary" href="pages/appointment.html">Book a consultation</a>
+      <a href="mailto:hello@wanderlux.com">hello@wanderlux.com</a>
+      <a href="tel:+15552409183">+1 (555) 240-9183</a>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero">
       <div class="hero-overlay"></div>
@@ -216,33 +231,72 @@
     </section>
   </main>
 
-  <!-- Global footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>WanderLux</h3>
-        <p>Crafting extraordinary travel stories with premium planning and concierge-level support.</p>
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__pitch">
+          <p class="h2">Where would you like to wake up next?</p>
+          <a class="btn btn--primary" href="pages/appointment.html">Book a consultation</a>
+        </div>
+        <form class="newsletter" data-newsletter novalidate>
+          <p>Postcards from our planners: one short letter a month about places worth the trip.</p>
+          <div class="newsletter__row">
+            <div class="field">
+              <label for="newsletter-email">Email</label>
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+            <button class="btn btn--light" type="submit">Subscribe</button>
+          </div>
+          <p class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="pages/destinations.html">Destinations</a>
-        <a href="pages/appointment.html">Appointment</a>
+
+      <div class="site-footer__cols">
+        <div>
+          <h2 class="site-footer__label">Visit</h2>
+          <address>42 Skyline Avenue<br>New York, NY 10036</address>
+        </div>
+        <div>
+          <h2 class="site-footer__label">Talk to a planner</h2>
+          <ul>
+            <li><a href="mailto:hello@wanderlux.com">hello@wanderlux.com</a></li>
+            <li><a href="tel:+15552409183">+1 (555) 240-9183</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__label">Office hours (ET)</h2>
+          <dl class="hours">
+            <dt>Mon to Fri</dt><dd>9:00 to 20:00</dd>
+            <dt>Saturday</dt><dd>10:00 to 18:00</dd>
+            <dt>Sunday</dt><dd>11:00 to 16:00</dd>
+          </dl>
+        </div>
+        <div>
+          <h2 class="site-footer__label">Explore</h2>
+          <ul>
+            <li><a href="pages/destinations.html">Destinations</a></li>
+            <li><a href="pages/appointment.html">Book a consultation</a></li>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Company</h4>
-        <a href="pages/about.html">About Us</a>
-        <a href="pages/contact.html">Contact</a>
+
+      <div class="site-footer__base">
+        <p>&copy; <span data-year>2026</span> WanderLux. Concept site designed and built by <a class="link" href="https://kreesh.me">Krish Shah</a>.</p>
+        <p>Photography from <a class="link" href="https://unsplash.com">Unsplash</a>.</p>
       </div>
-      <div>
-        <h4>Reach Us</h4>
-        <p>hello@wanderlux.com</p>
-        <p>+1 (555) 240-9183</p>
-      </div>
+
+      <p class="site-footer__word" aria-hidden="true">WanderLux</p>
     </div>
-    <p class="copyright">© 2026 WanderLux Travel Agency. All rights reserved.</p>
   </footer>
 
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/calculator.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 </html>

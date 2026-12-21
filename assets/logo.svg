@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="WanderLux logo">
-  <defs>
-    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#6e7bff"/>
-      <stop offset="0.55" stop-color="#1cd6ff"/>
-      <stop offset="1" stop-color="#7ef4c3"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="120" rx="30" fill="#050912"/>
-  <path d="M24 28h14l12 43 10-32h13l10 32 12-43h14L95 92H81L66 51 51 92H37L24 28z" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WanderLux">
+  <rect width="64" height="64" rx="14" fill="#123a3e"/>
+  <path d="M18 38a14 14 0 0 1 28 0z" fill="#e9a23b"/>
+  <path d="M12 38h40" stroke="#f4f4f0" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17 44.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="#f4f4f0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
 </svg>

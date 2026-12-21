@@ -1,63 +1,101 @@
-// Shared form validation helpers for appointment and contact pages.
-function validateField(field) {
-  const wrapper = field.closest(".floating-field");
-  const errorEl = wrapper ? wrapper.querySelector(".error-message") : null;
-  if (!errorEl) return true;
+// Shared validation for the appointment and contact forms.
+// Markup contract (see docs/design-system.md):
+//   <div class="field">
+//     <label for="email">Email</label>
+//     <input id="email" name="email" type="email" required
+//            aria-describedby="email-error" data-msg-required="Enter your email address.">
+//     <p class="field-error" id="email-error"></p>
+//   </div>
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^[0-9+\-\s()]{7,20}$/;
 
-  let message = "";
-
-  if (!field.value.trim()) {
-    message = "This field is required.";
-  } else if (field.type === "email") {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(field.value.trim())) {
-      message = "Please enter a valid email address.";
-    }
-  } else if (field.name === "phone") {
-    const phonePattern = /^[0-9+\-\s()]{7,20}$/;
-    if (!phonePattern.test(field.value.trim())) {
-      message = "Please enter a valid phone number.";
-    }
+// Returns the error message for one control, or "" when it is valid.
+function fieldMessage(field) {
+  const value = field.value.trim();
+  if (field.required && !value) {
+    return field.dataset.msgRequired || "This field is required.";
   }
+  if (!value) return "";
+  if (field.type === "email" && !EMAIL_PATTERN.test(value)) {
+    return "Enter an email address like name@example.com.";
+  }
+  if ((field.type === "tel" || field.name === "phone") && !PHONE_PATTERN.test(value)) {
+    return "Enter a phone number using 7 to 20 digits, spaces or + - ( ).";
+  }
+  if (field.type === "date" && field.min && value < field.min) {
+    return "Choose today or a later date.";
+  }
+  if (field.type === "number") {
+    const n = Number(value);
+    if (field.min !== "" && n < Number(field.min)) return `Enter ${field.min} or more.`;
+    if (field.max !== "" && n > Number(field.max)) return `Enter ${field.max} or fewer.`;
+  }
+  return "";
+}
 
-  errorEl.textContent = message;
+function validateField(field) {
+  const wrapper = field.closest(".field");
+  const errorEl = wrapper ? wrapper.querySelector(".field-error") : null;
+  const message = fieldMessage(field);
+  if (errorEl) errorEl.textContent = message;
+  if (wrapper) wrapper.classList.toggle("is-invalid", Boolean(message));
+  field.setAttribute("aria-invalid", String(Boolean(message)));
   return message === "";
 }
 
+function clearField(field) {
+  const wrapper = field.closest(".field");
+  if (wrapper) {
+    wrapper.classList.remove("is-invalid");
+    const errorEl = wrapper.querySelector(".field-error");
+    if (errorEl) errorEl.textContent = "";
+  }
+  field.removeAttribute("aria-invalid");
+}
+
+// Wires validation to a form. Fires "wl:submitted" on the form after a valid submit.
 function attachValidation(formId, feedbackId, successMessage) {
   const form = document.getElementById(formId);
   const feedback = document.getElementById(feedbackId);
   if (!form || !feedback) return;
 
-  // Only validates required fields declared in HTML.
-  const fields = Array.from(form.querySelectorAll("input[required], textarea[required], select[required]"));
-  fields.forEach((field) => {
-    field.addEventListener("blur", () => validateField(field));
+  const fields = () => Array.from(form.querySelectorAll("input, select, textarea"))
+    .filter((el) => el.type !== "submit" && el.type !== "button" && el.type !== "checkbox" && !el.disabled);
+
+  fields().forEach((field) => {
+    field.addEventListener("blur", () => {
+      if (field.value.trim() || field.dataset.touched) validateField(field);
+      field.dataset.touched = "true";
+    });
+    field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") validateField(field);
+    });
   });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const allValid = fields.every((field) => validateField(field));
-    if (!allValid) {
-      feedback.textContent = "Please fix the highlighted fields and try again.";
-      feedback.style.color = "#ff99bb";
+    const all = fields();
+    const results = all.map((field) => validateField(field));
+    const firstInvalid = all[results.indexOf(false)];
+
+    feedback.classList.remove("is-error", "is-success");
+    if (firstInvalid) {
+      feedback.textContent = "Check the highlighted fields, then send again.";
+      feedback.classList.add("is-error");
+      firstInvalid.focus();
       return;
     }
 
+    const data = Object.fromEntries(new FormData(form).entries());
     feedback.textContent = successMessage;
-    feedback.style.color = "#9dffd9";
+    feedback.classList.add("is-success");
     form.reset();
-
-    // Clears inline validation errors after successful submit.
-    fields.forEach((field) => {
-      const wrapper = field.closest(".floating-field");
-      if (!wrapper) return;
-      const errorEl = wrapper.querySelector(".error-message");
-      if (errorEl) errorEl.textContent = "";
-    });
+    all.forEach((field) => { clearField(field); delete field.dataset.touched; });
+    form.dispatchEvent(new CustomEvent("wl:submitted", { detail: data }));
   });
 }
 
-attachValidation("appointment-form", "appointment-feedback", "Appointment request submitted. Our concierge team will contact you shortly.");
-attachValidation("contact-form", "contact-feedback", "Message sent successfully. We will get back to you soon.");
-
+attachValidation("appointment-form", "appointment-feedback",
+  "Request sent. A planner will email you within one working day to confirm a time.");
+attachValidation("contact-form", "contact-feedback",
+  "Message sent. We reply to every message within one working day.");
