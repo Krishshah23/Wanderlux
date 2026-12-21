@@ -57,176 +57,463 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <p class="eyebrow">Luxury Tailored Journeys</p>
-        <h1>Turn Every Trip Into A Signature Experience</h1>
-        <p class="hero-subtitle">From hidden coastal villas to curated mountain retreats, WanderLux designs itineraries that feel effortless, exclusive, and unforgettable.</p>
-        <div class="hero-actions">
-          <a href="pages/destinations.html" class="btn btn-ripple">Explore Destinations</a>
-          <a href="pages/appointment.html" class="btn btn-secondary">Book a Consultation</a>
-        </div>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__media">
+        <img class="home-hero__slide is-active"
+             src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2400&q=80"
+             srcset="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" alt="" width="2400" height="1600" fetchpriority="high">
+        <img class="home-hero__slide"
+             data-src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80"
+             data-srcset="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" alt="" width="2400" height="1600">
+        <img class="home-hero__slide"
+             data-src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=2400&q=80"
+             data-srcset="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" alt="" width="2400" height="1600">
+        <img class="home-hero__slide"
+             data-src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2400&q=80"
+             data-srcset="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" alt="" width="2400" height="1600">
       </div>
-      <a href="#featured" class="scroll-indicator" aria-label="Scroll to featured destinations">
-        <span></span>
-      </a>
-    </section>
 
-    <!-- Featured destinations -->
-    <section class="section section-soft" id="featured">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Featured Escapes</p>
-          <h2>Handpicked Destinations Loved by Premium Travelers</h2>
-        </div>
-        <div class="destination-grid">
-          <article class="destination-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=80" alt="Santorini cliffside white architecture">
-            <div class="card-overlay">
-              <h3>Santorini, Greece</h3>
-              <p>Sunset cruises, cave suites, and private culinary tours.</p>
-            </div>
-          </article>
-          <article class="destination-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Maldives turquoise sea and overwater villas">
-            <div class="card-overlay">
-              <h3>Maldives</h3>
-              <p>Overwater villas, wellness rituals, and coral lagoons.</p>
-            </div>
-          </article>
-          <article class="destination-card" data-reveal>
-            <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1200&q=80" alt="Swiss Alps mountain village and snow peaks">
-            <div class="card-overlay">
-              <h3>Swiss Alps</h3>
-              <p>Luxury chalets, panoramic railways, and alpine adventures.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing reference + support info -->
-    <section class="section section-soft pricing-faq-section">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Before You Calculate</p>
-          <h2>Destination Price Chart, Open Hours & FAQ</h2>
-        </div>
-
-        <div class="info-layout">
-          <article class="price-card glass-panel" data-reveal>
-            <h3>Destination Price Chart</h3>
-            <p>Starting per traveler/day rates for planning reference.</p>
-            <div class="table-wrap">
-              <table class="price-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Destination</th>
-                    <th scope="col">Style</th>
-                    <th scope="col">Starting Price</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Santorini</td><td>Luxury Island</td><td>$340/day</td></tr>
-                  <tr><td>Maldives</td><td>Ultra Beach</td><td>$480/day</td></tr>
-                  <tr><td>Swiss Alps</td><td>Premium Mountain</td><td>$400/day</td></tr>
-                  <tr><td>Bali</td><td>Wellness Retreat</td><td>$260/day</td></tr>
-                  <tr><td>African Safari</td><td>Adventure Luxury</td><td>$340/day</td></tr>
-                  <tr><td>Paris</td><td>City Signature</td><td>$300/day</td></tr>
-                  <tr><td>Iceland</td><td>Nature Expedition</td><td>$310/day</td></tr>
-                  <tr><td>Dubai</td><td>Elite Urban</td><td>$360/day</td></tr>
-                  <tr><td>Tokyo</td><td>Modern Culture</td><td>$280/day</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <div class="support-stack">
-            <article class="hours-card glass-panel" data-reveal>
-              <h3>Open Hours</h3>
-              <ul>
-                <li><span>Mon - Fri</span><strong>9:00 AM - 8:00 PM</strong></li>
-                <li><span>Saturday</span><strong>10:00 AM - 6:00 PM</strong></li>
-                <li><span>Sunday</span><strong>11:00 AM - 4:00 PM</strong></li>
-              </ul>
-              <p>24/7 concierge support is available for active bookings.</p>
-            </article>
-
-            <article class="faq-card glass-panel" data-reveal>
-              <h3>FAQs</h3>
-              <details>
-                <summary>Is flight booking mandatory in the package?</summary>
-                <p>No. You can include or exclude flights in the calculator and while booking.</p>
-              </details>
-              <details>
-                <summary>Can I customize activities after booking?</summary>
-                <p>Yes, your dedicated concierge can personalize activities before departure.</p>
-              </details>
-              <details>
-                <summary>Are the displayed prices final?</summary>
-                <p>These are starting estimates. Final pricing depends on dates, availability, and requests.</p>
-              </details>
-            </article>
+      <div class="container home-hero__inner">
+        <div class="home-hero__copy">
+          <h1 class="display home-hero__title" id="hero-title" data-split="hero">Trips planned by people who have been there.</h1>
+          <p class="lead home-hero__lead">Nine places, each planned by someone on our team who keeps going back. Tell us how you like to travel and a planner builds the week around you.</p>
+          <div class="cluster home-hero__actions">
+            <a class="btn btn--primary" href="pages/appointment.html">Book a consultation</a>
+            <a class="btn btn--ghost" href="pages/destinations.html">See all nine places</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Interactive trip estimate -->
-    <section class="section calculator-section" id="trip-calculator">
-      <div class="container calc-wrapper" data-reveal>
-        <div class="calc-intro">
-          <p class="eyebrow">Trip Cost Calculator</p>
-          <h2>Estimate Your Premium Journey Instantly</h2>
-          <p>Get a quick budget estimate based on destination, stay duration, travel companions, and travel style.</p>
+        <div class="home-hero__meta">
+          <div class="home-hero__captions">
+            <p class="caption home-hero__caption is-active" data-slide="0"><span>Oia, Santorini</span><span class="coords">36.46°N 25.38°E</span><span>Local time <time data-tz="Europe/Athens">--:--</time></span></p>
+            <p class="caption home-hero__caption" data-slide="1" hidden><span>Baa Atoll, Maldives</span><span class="coords">5.12°N 73.07°E</span><span>Local time <time data-tz="Indian/Maldives">--:--</time></span></p>
+            <p class="caption home-hero__caption" data-slide="2" hidden><span>Lauterbrunnen, Swiss Alps</span><span class="coords">46.59°N 7.91°E</span><span>Local time <time data-tz="Europe/Zurich">--:--</time></span></p>
+            <p class="caption home-hero__caption" data-slide="3" hidden><span>South Coast, Iceland</span><span class="coords">63.42°N 19.01°W</span><span>Local time <time data-tz="Atlantic/Reykjavik">--:--</time></span></p>
+          </div>
+          <div class="home-hero__controls" hidden>
+            <div class="home-hero__progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <button class="icon-btn hero-toggle" type="button" aria-label="Pause slideshow">
+              <svg class="hero-toggle__pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.5" height="10" fill="currentColor"/><rect x="8.5" y="2" width="2.5" height="10" fill="currentColor"/></svg>
+              <svg class="hero-toggle__play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6L11.6 7z" fill="currentColor"/></svg>
+            </button>
+          </div>
         </div>
-        <form id="calculator-form" class="glass-panel" novalidate>
-          <div class="form-grid">
-            <label for="destination">Destination</label>
-            <select id="destination" required>
-              <option value="">Choose destination</option>
+
+        <form class="hero-planner" id="hero-planner" action="#trip-calculator" novalidate>
+          <h2 class="sr-only">Quick estimate</h2>
+          <div class="field hero-planner__where">
+            <label for="hp-destination">Where to</label>
+            <select id="hp-destination" name="hp-destination">
+              <option value="">Any of the nine</option>
               <option value="santorini">Santorini</option>
               <option value="maldives">Maldives</option>
               <option value="swiss">Swiss Alps</option>
               <option value="bali">Bali</option>
-              <option value="africa">African Safari</option>
+              <option value="africa">Serengeti</option>
               <option value="paris">Paris</option>
               <option value="iceland">Iceland</option>
               <option value="dubai">Dubai</option>
               <option value="tokyo">Tokyo</option>
             </select>
-
-            <label for="travelers">Travelers</label>
-            <input id="travelers" type="number" min="1" max="20" placeholder="2" required>
-
-            <label for="days">Days</label>
-            <input id="days" type="number" min="1" max="30" placeholder="5" required>
-
-            <label for="style">Travel Style</label>
-            <select id="style" required>
-              <option value="">Select style</option>
+          </div>
+          <div class="field">
+            <label for="hp-travelers">Travelers</label>
+            <input id="hp-travelers" name="hp-travelers" type="number" inputmode="numeric" min="1" max="20" step="1" value="2">
+          </div>
+          <div class="field">
+            <label for="hp-days">Days</label>
+            <input id="hp-days" name="hp-days" type="number" inputmode="numeric" min="1" max="30" step="1" value="7">
+          </div>
+          <div class="field">
+            <label for="hp-style">Style</label>
+            <select id="hp-style" name="hp-style">
               <option value="classic">Classic</option>
               <option value="luxury">Luxury</option>
-              <option value="ultra">Ultra Luxury</option>
-            </select>
-
-            <label for="season">Season</label>
-            <select id="season" required>
-              <option value="">Select season</option>
-              <option value="off">Off-Season</option>
-              <option value="regular">Regular</option>
-              <option value="peak">Peak Season</option>
+              <option value="ultra">Ultra luxury</option>
             </select>
           </div>
-          <div class="addon-options" role="group" aria-label="Additional services">
-            <label><input type="checkbox" id="flights"> Include Flights</label>
-            <label><input type="checkbox" id="insurance"> Include Travel Insurance</label>
-          </div>
-          <button type="submit" class="btn btn-ripple calc-btn">Calculate Estimate</button>
-          <div id="calc-result" class="result-box" aria-live="polite"></div>
+          <button class="btn btn--primary hero-planner__submit" type="submit">Estimate cost</button>
         </form>
+      </div>
+    </section>
+
+    <section class="section intro" id="intro" aria-label="How we work">
+      <div class="container">
+        <p class="intro__text" data-words>We plan trips to nine places and nowhere else. Every planner on the team has lived in, or keeps going back to, the places they plan. So when we tell you the ferry runs late on Sundays, it's because we have waited for it.</p>
+        <a class="link intro__link" href="pages/about.html">Meet the planners</a>
+      </div>
+    </section>
+
+    <section class="section atlas" id="atlas" aria-labelledby="atlas-title">
+      <div class="atlas__scrim" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head atlas__head">
+          <h2 class="section-head__title" id="atlas-title" data-split>Nine places we know by heart</h2>
+          <p class="section-head__intro">Prices are per traveler, per day, for a classic trip in regular season. The clock shows the time there right now.</p>
+        </header>
+        <ul class="atlas__list" role="list">
+          <li><a class="atlas__row is-active" href="pages/destinations.html#santorini" data-key="santorini" data-price="340">
+            <span class="atlas__name">Santorini</span>
+            <span class="atlas__region">Cyclades, Greece</span>
+            <span class="atlas__line">Caldera suites and sunset sailing</span>
+            <span class="atlas__coords coords" aria-hidden="true">36.42°N 25.43°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Europe/Athens">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$340</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#maldives" data-key="maldives" data-price="480">
+            <span class="atlas__name">Maldives</span>
+            <span class="atlas__region">Baa Atoll, Maldives</span>
+            <span class="atlas__line">Overwater villas on a quiet atoll</span>
+            <span class="atlas__coords coords" aria-hidden="true">5.12°N 73.07°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Indian/Maldives">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$480</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#swiss" data-key="swiss" data-price="400">
+            <span class="atlas__name">Swiss Alps</span>
+            <span class="atlas__region">Bernese Oberland, Switzerland</span>
+            <span class="atlas__line">Chalets, glacier trains and alpine lakes</span>
+            <span class="atlas__coords coords" aria-hidden="true">46.59°N 7.91°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Europe/Zurich">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$400</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#bali" data-key="bali" data-price="260">
+            <span class="atlas__name">Bali</span>
+            <span class="atlas__region">Ubud, Indonesia</span>
+            <span class="atlas__line">Jungle villas and temple mornings</span>
+            <span class="atlas__coords coords" aria-hidden="true">8.51°S 115.26°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Asia/Makassar">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$260</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#africa" data-key="africa" data-price="340">
+            <span class="atlas__name">Serengeti</span>
+            <span class="atlas__region">Serengeti, Tanzania</span>
+            <span class="atlas__line">Tented camps and the Great Migration</span>
+            <span class="atlas__coords coords" aria-hidden="true">2.33°S 34.83°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Africa/Dar_es_Salaam">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$340</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#paris" data-key="paris" data-price="300">
+            <span class="atlas__name">Paris</span>
+            <span class="atlas__region">Île-de-France, France</span>
+            <span class="atlas__line">Left Bank hotels and private ateliers</span>
+            <span class="atlas__coords coords" aria-hidden="true">48.86°N 2.35°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Europe/Paris">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$300</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#iceland" data-key="iceland" data-price="310">
+            <span class="atlas__name">Iceland</span>
+            <span class="atlas__region">South Coast, Iceland</span>
+            <span class="atlas__line">Glacier walks and northern lights</span>
+            <span class="atlas__coords coords" aria-hidden="true">63.42°N 19.01°W</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Atlantic/Reykjavik">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$310</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#dubai" data-key="dubai" data-price="360">
+            <span class="atlas__name">Dubai</span>
+            <span class="atlas__region">Dubai, United Arab Emirates</span>
+            <span class="atlas__line">Desert camps and skyline suites</span>
+            <span class="atlas__coords coords" aria-hidden="true">25.20°N 55.27°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Asia/Dubai">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$360</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="atlas__row" href="pages/destinations.html#tokyo" data-key="tokyo" data-price="280">
+            <span class="atlas__name">Tokyo</span>
+            <span class="atlas__region">Tokyo, Japan</span>
+            <span class="atlas__line">Ryokan nights and neon evenings</span>
+            <span class="atlas__coords coords" aria-hidden="true">35.68°N 139.69°E</span>
+            <span class="atlas__time" aria-hidden="true"><time data-tz="Asia/Tokyo">--:--</time> there</span>
+            <span class="atlas__price">from <strong>$280</strong> a day</span>
+            <span class="atlas__media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=2200&q=80 2200w" sizes="(min-width: 900px) 100vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ways" id="ways" aria-labelledby="ways-title">
+      <div class="ways__pin">
+        <div class="container">
+          <header class="section-head ways__head">
+            <h2 class="section-head__title" id="ways-title" data-split>Six ways people travel with us</h2>
+            <p class="section-head__intro">Most trips start from one of these. Tell your planner which sounds like you, and it shapes every day of the plan.</p>
+          </header>
+        </div>
+        <div class="ways__track" tabindex="0" role="region" aria-label="Ways to travel. Scroll sideways for more.">
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" alt="An infinity deck over a calm sea at sunset" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Honeymoons</h3>
+            <p class="way__text">Fewer hotels, longer stays, and one dinner booked somewhere you would never find alone.</p>
+            <ul class="way__places" role="list"><li class="tag">Santorini</li><li class="tag">Maldives</li></ul>
+          </article>
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="A guest receiving a massage in a quiet spa room" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Wellness weeks</h3>
+            <p class="way__text">Morning yoga, long treatments and early nights. We plan around rest, not sights.</p>
+            <ul class="way__places" role="list"><li class="tag">Bali</li><li class="tag">Maldives</li></ul>
+          </article>
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="A scuba diver swimming through a school of fish" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Under the water</h3>
+            <p class="way__text">Dives matched to your certification, with a guide who knows each reef by name.</p>
+            <ul class="way__places" role="list"><li class="tag">Maldives</li><li class="tag">Bali</li></ul>
+          </article>
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80" alt="Two hikers on a mountain trail above a valley" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Walking holidays</h3>
+            <p class="way__text">Hut-to-hut routes and easy day walks, with your bags sent ahead each morning.</p>
+            <ul class="way__places" role="list"><li class="tag">Swiss Alps</li><li class="tag">Iceland</li></ul>
+          </article>
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="A set table in a fine dining restaurant" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Food trips</h3>
+            <p class="way__text">Market mornings, a cooking class, and tables booked months before you land.</p>
+            <ul class="way__places" role="list"><li class="tag">Paris</li><li class="tag">Tokyo</li></ul>
+          </article>
+          <article class="way">
+            <div class="media media--4x5"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=900&q=80" alt="A group of friends laughing together on a mountain hike" width="900" height="1125" loading="lazy" decoding="async"></div>
+            <h3 class="h3 way__title">Trips with friends</h3>
+            <p class="way__text">Shared villas, costs split before you leave, and days that work for everyone in the group.</p>
+            <ul class="way__places" role="list"><li class="tag">Serengeti</li><li class="tag">Dubai</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist process" id="process" aria-labelledby="process-title">
+      <div class="container process__grid">
+        <figure class="process__figure">
+          <div class="media media--4x5" data-reveal="clip">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80" alt="A map, a notebook and a camera laid out on a desk" width="1200" height="1500" loading="lazy" decoding="async" data-parallax="0.5">
+          </div>
+          <figcaption class="caption"><span>Every plan starts on paper</span></figcaption>
+        </figure>
+        <div class="process__body">
+          <h2 class="process__title" id="process-title" data-split>How a trip comes together</h2>
+          <ol class="process__steps" role="list" data-reveal>
+            <li class="process__step">
+              <span class="process__num numeric" aria-hidden="true">01</span>
+              <h3 class="h4">A 30-minute call</h3>
+              <p class="muted">Tell a planner who is traveling, when, and what a good day looks like to you. There is no form to fill in first.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__num numeric" aria-hidden="true">02</span>
+              <h3 class="h4">A draft within three days</h3>
+              <p class="muted">You get a day-by-day plan with hotels, transfers and prices, plus a second option for anything you might want to swap.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__num numeric" aria-hidden="true">03</span>
+              <h3 class="h4">Changes until it fits</h3>
+              <p class="muted">Move days, drop a hotel, add a night. Most plans settle after two rounds, and changes cost nothing before you book.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__num numeric" aria-hidden="true">04</span>
+              <h3 class="h4">Someone on call while you travel</h3>
+              <p class="muted">Your planner's number works for the whole trip, including the day you fly home.</p>
+            </li>
+          </ol>
+          <a class="btn process__cta" href="pages/appointment.html">Book a consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section week" id="week" aria-labelledby="week-title">
+      <div class="container week__grid">
+        <figure class="week__figure">
+          <div class="media media--3x4" data-reveal="clip">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80" alt="The Santorini caldera seen from a white terrace with pink flowers" width="1200" height="1600" loading="lazy" decoding="async" data-parallax="0.4">
+          </div>
+          <figcaption class="caption"><span>The caldera, Santorini</span><span class="coords">36.42°N 25.43°E</span></figcaption>
+        </figure>
+        <div class="week__body">
+          <header class="week__head">
+            <h2 class="week__title" id="week-title" data-split>A week in Santorini, day by day</h2>
+            <p class="lead muted">A sample plan for two travelers in luxury style. Yours would start from what you like, not from this list.</p>
+          </header>
+          <div class="week__timeline">
+            <span class="week__line" aria-hidden="true"><span class="week__progress"></span></span>
+            <ol class="week__days" role="list">
+              <li class="week__day"><p class="week__label label">Day 1</p><h3 class="h4">Arrive in Fira</h3><p class="muted">A private transfer to a caldera suite in Imerovigli, and dinner on your terrace as the sun goes down.</p></li>
+              <li class="week__day"><p class="week__label label">Day 2</p><h3 class="h4">The caldera by boat</h3><p class="muted">A morning catamaran to the hot springs and Thirassia, back in time for a long afternoon nap.</p></li>
+              <li class="week__day"><p class="week__label label">Day 3</p><h3 class="h4">Akrotiri and the south</h3><p class="muted">The Bronze Age town buried by the eruption, then grilled fish at a taverna in Vlychada.</p></li>
+              <li class="week__day"><p class="week__label label">Day 4</p><h3 class="h4">Nothing planned</h3><p class="muted">A slow day by the pool. Your planner holds a table in Oia in case you want one.</p></li>
+              <li class="week__day"><p class="week__label label">Day 5</p><h3 class="h4">Vineyards of Pyrgos</h3><p class="muted">Assyrtiko tastings at two family wineries and a cooking class in the village square.</p></li>
+              <li class="week__day"><p class="week__label label">Day 6</p><h3 class="h4">The cliff walk</h3><p class="muted">Fira to Oia along the rim, about three hours, ending with sunset from the castle.</p></li>
+              <li class="week__day"><p class="week__label label">Day 7</p><h3 class="h4">Home</h3><p class="muted">Late checkout and a car to the airport or the port, timed to your flight.</p></li>
+            </ol>
+          </div>
+          <div class="cluster week__cta">
+            <a class="btn btn--primary" href="#trip-calculator" data-estimate-week data-destination="santorini" data-days="7" data-travelers="2" data-style="luxury">Estimate this week</a>
+            <a class="link" href="pages/destinations.html#santorini">More about Santorini</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist voices" id="voices" aria-labelledby="voices-title">
+      <div class="container voices__head">
+        <h2 class="voices__title" id="voices-title" data-split>What travelers say when they get home</h2>
+        <div class="voices__summary">
+          <p class="voices__score"><span class="numeric">4.9</span> out of 5</p>
+          <p class="muted">Average from 1,240 post-trip surveys since 2019</p>
+        </div>
+        <div class="voices__controls">
+          <button class="icon-btn voices__prev" type="button" aria-label="Previous review" aria-controls="voices-track" disabled>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button class="icon-btn voices__next" type="button" aria-label="Next review" aria-controls="voices-track">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="voices__track" id="voices-track" tabindex="0" role="region" aria-label="Traveler reviews">
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>We had planned to do Santorini on our own and I'm glad we didn't. The boat day alone was worth it.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Ana and Luis</strong><span class="muted">Santorini, June 2026</span></span></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>Our planner talked us out of a fourth hotel. She was right. Two was plenty, and we actually unpacked.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Priya</strong><span class="muted">Bali and the Maldives, March 2026</span></span></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>My father is 71 and walks slowly. Every transfer and every hotel had that in mind without us asking twice.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Daniel</strong><span class="muted">Swiss Alps, August 2026</span></span></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>We saw the aurora on the third night. Our guide had been watching the forecast for us since the day we booked.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Mei</strong><span class="muted">Iceland, February 2026</span></span></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>The camp moved with the herds, so we did too. I still can't get over how quiet the nights were.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Tom and Hannah</strong><span class="muted">Serengeti, July 2026</span></span></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>Ten friends, three time zones and one group chat. They kept every one of us happy, which I didn't think was possible.</p></blockquote>
+          <figcaption class="voice__who"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=240&h=240&crop=faces&q=80" alt="" width="120" height="120" loading="lazy" decoding="async"><span><strong>Ravi</strong><span class="muted">Dubai, November 2025</span></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section calc" id="trip-calculator" aria-labelledby="calc-title">
+      <div class="container calc__grid">
+        <div class="calc__intro">
+          <h2 class="calc__title" id="calc-title" data-split>What would it cost?</h2>
+          <p class="lead">A rough number before you call. We start from our average daily rate for each place, then adjust for how you like to travel and when.</p>
+          <dl class="calc__rules">
+            <div><dt>Travel style</dt><dd>Classic &times;1, luxury &times;1.45, ultra luxury &times;1.95</dd></div>
+            <div><dt>Season</dt><dd>Off-season &times;0.9, regular &times;1, peak &times;1.25</dd></div>
+            <div><dt>Return flights</dt><dd>$380 per traveler</dd></div>
+            <div><dt>Travel insurance</dt><dd>$12 per traveler, per day</dd></div>
+            <div><dt>Planning fee</dt><dd>8% of the stay</dd></div>
+          </dl>
+        </div>
+
+        <div class="ticket" data-reveal>
+          <form id="calculator-form" class="ticket__form" novalidate>
+            <div class="ticket__top">
+              <p class="ticket__brand">WanderLux</p>
+              <p class="ticket__kind label">Trip estimate</p>
+            </div>
+            <div class="ticket__fields">
+              <div class="field ticket__wide">
+                <label for="destination">Destination</label>
+                <select id="destination" name="destination" required>
+                  <option value="">Choose a destination</option>
+                  <option value="santorini">Santorini</option>
+                  <option value="maldives">Maldives</option>
+                  <option value="swiss">Swiss Alps</option>
+                  <option value="bali">Bali</option>
+                  <option value="africa">Serengeti</option>
+                  <option value="paris">Paris</option>
+                  <option value="iceland">Iceland</option>
+                  <option value="dubai">Dubai</option>
+                  <option value="tokyo">Tokyo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="travelers">Travelers</label>
+                <input id="travelers" name="travelers" type="number" inputmode="numeric" min="1" max="20" step="1" value="2" required>
+              </div>
+              <div class="field">
+                <label for="days">Days</label>
+                <input id="days" name="days" type="number" inputmode="numeric" min="1" max="30" step="1" value="7" required>
+              </div>
+              <div class="field">
+                <label for="style">Travel style</label>
+                <select id="style" name="style" required>
+                  <option value="classic">Classic</option>
+                  <option value="luxury">Luxury</option>
+                  <option value="ultra">Ultra luxury</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="season">Season</label>
+                <select id="season" name="season" required>
+                  <option value="off">Off-season</option>
+                  <option value="regular" selected>Regular</option>
+                  <option value="peak">Peak season</option>
+                </select>
+              </div>
+              <fieldset class="ticket__wide ticket__extras">
+                <legend class="sr-only">Extras</legend>
+                <label class="check"><input type="checkbox" id="flights" name="flights"> Return flights</label>
+                <label class="check"><input type="checkbox" id="insurance" name="insurance"> Travel insurance</label>
+              </fieldset>
+            </div>
+            <button class="btn btn--block ticket__submit" type="submit">Calculate estimate</button>
+          </form>
+
+          <div class="ticket__stub">
+            <div id="calc-result" class="calc-result" aria-live="polite">
+              <p class="calc-result__prompt">Choose a destination to see your estimate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="faq__head">
+          <h2 class="faq__title" id="faq-title" data-split>Questions people ask on the first call</h2>
+          <p class="muted">Anything else, <a class="link" href="pages/contact.html">send us a message</a> and a planner replies within one working day.</p>
+        </header>
+        <div class="faq__list">
+          <details class="accordion">
+            <summary>Are flights included in the price? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>Only if you want them. The calculator adds $380 per traveler for return flights as an average. Your planner quotes real fares once your dates are set.</p></div>
+          </details>
+          <details class="accordion">
+            <summary>How close is the estimate to the final price? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>It uses our average daily rate for each place. The final quote depends on your dates, the hotels you choose and what is available, so it can land above or below the estimate.</p></div>
+          </details>
+          <details class="accordion">
+            <summary>Can I change the plan after booking? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>Yes. Activities and restaurants can change up to the day itself. Hotels and flights follow their own cancellation rules, which your planner explains before you pay anything.</p></div>
+          </details>
+          <details class="accordion">
+            <summary>What does the planning fee cover? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>The 8% fee covers your planner's time, every booking and change, and the phone line during your trip. There are no other service charges.</p></div>
+          </details>
+          <details class="accordion">
+            <summary>Do you plan trips to places not on this list? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>Sometimes, when one of our planners knows the place well. Ask on the call. If we can't plan it properly, we will tell you so.</p></div>
+          </details>
+          <details class="accordion">
+            <summary>Is there help while we're traveling? <span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__body"><p>Your planner's number works for the whole trip. For active bookings, someone answers 24 hours a day, every day.</p></div>
+          </details>
+        </div>
       </div>
     </section>
   </main>

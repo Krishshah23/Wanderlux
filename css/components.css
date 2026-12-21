@@ -336,7 +336,7 @@
   background-position: right 0.15rem center;
 }
 
-.field ::placeholder { color: var(--slate); opacity: 0.75; }
+.field ::placeholder { color: var(--slate); opacity: 1; }
 
 .field input:hover,
 .field select:hover,
@@ -366,14 +366,16 @@
 /* Dark surfaces */
 .on-dark .field > label,
 .on-dark .field__label,
-.section--dark .field > label { color: var(--foam); }
+.section--dark .field > label,
+.site-footer .field > label { color: var(--foam); }
 
 .on-dark .field input,
 .on-dark .field select,
 .on-dark .field textarea,
 .section--dark .field input,
 .section--dark .field select,
-.section--dark .field textarea {
+.section--dark .field textarea,
+.site-footer .field input {
   border-bottom-color: var(--line-light);
   color-scheme: dark;
 }
@@ -391,15 +393,18 @@
 .on-dark .field textarea:focus-visible,
 .section--dark .field input:focus-visible,
 .section--dark .field select:focus-visible,
-.section--dark .field textarea:focus-visible {
+.section--dark .field textarea:focus-visible,
+.site-footer .field input:focus-visible {
   border-bottom-color: var(--salt);
   box-shadow: 0 2px 0 0 var(--salt);
 }
 
 .on-dark .field ::placeholder,
-.section--dark .field ::placeholder { color: var(--foam); }
+.section--dark .field ::placeholder,
+.site-footer .field ::placeholder { color: var(--foam); }
 .on-dark .field-error,
-.section--dark .field-error { color: var(--error-light); }
+.section--dark .field-error,
+.site-footer .field-error { color: var(--error-light); }
 
 /* Checkbox */
 .check {
@@ -450,9 +455,11 @@
 .form-feedback.is-error { color: var(--error); }
 .form-feedback.is-success { color: var(--success); }
 .on-dark .form-feedback.is-error,
-.section--dark .form-feedback.is-error { color: var(--error-light); }
+.section--dark .form-feedback.is-error,
+.site-footer .form-feedback.is-error { color: var(--error-light); }
 .on-dark .form-feedback.is-success,
-.section--dark .form-feedback.is-success { color: var(--marigold-2); }
+.section--dark .form-feedback.is-success,
+.site-footer .form-feedback.is-success { color: var(--marigold-2); }
 
 /* ---------- Chips (filters) ---------- */
 .chip {
