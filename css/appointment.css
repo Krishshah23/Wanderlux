@@ -1,16 +1,215 @@
-/* Appointment page form width and responsive columns */
-.floating-form {
-  max-width: 900px;
-  margin: 0 auto;
-  grid-template-columns: 1fr;
+/* ==========================================================================
+   Appointment page: a split screen. The request form sits on Salt; beside it
+   a sticky photo carries "What happens next". Phones and tablets stack the
+   two, heading and form first, so the form is never pushed below a photo.
+   ========================================================================== */
+
+/* ---------- Form column ---------- */
+.appt-main {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: calc(var(--header-h) + clamp(2.5rem, 7vw, 5.5rem)) 0 clamp(4rem, 9vw, 7rem);
 }
 
-.floating-field.full { grid-column: 1 / -1; }
+.appt-lead {
+  margin-top: var(--space-m);
+  color: var(--slate);
+}
 
-@media (min-width: 900px) {
-  .floating-form {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem 1.2rem;
+/* Itinerary note (filled in by js/appointment.js). */
+.appt-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-m);
+  margin-top: var(--space-l);
+  padding: 0.35rem 1.25rem;
+  background: var(--mist);
+  font-size: 0.9375rem;
+}
+.appt-note p { padding-block: 0.6rem; }
+/* A 44px-tall hit area for the link without changing how it looks. */
+.appt-note a { position: relative; }
+.appt-note a::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
+
+/* ---------- Form ---------- */
+.appt-form { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* Fieldsets get a hairline rule and a serif legend, like sections in a magazine. */
+.appt-form__group {
+  min-width: 0; /* fieldsets default to min-content width, which overflows on phones */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.appt-form__group + .appt-form__group { margin-top: clamp(2.25rem, 4vw, 3rem); }
+
+.appt-form__legend {
+  float: left; /* a floated legend behaves like a normal block inside the fieldset */
+  width: 100%;
+  margin-bottom: var(--space-m);
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.appt-form__grid {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.appt-form__wide { grid-column: 1 / -1; }
+
+.appt-optional { font-weight: 400; }
+
+.appt-form__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-m);
+}
+.appt-form__privacy {
+  max-width: 36ch;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.appt-form__feedback { margin-top: var(--space-m); }
+.appt-form__feedback:empty { margin-top: 0; }
+/* The confirmation is the answer to the whole page, so it gets a panel. */
+.appt-form__feedback.is-success {
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--success);
+  background: var(--mist);
+}
+
+@media (max-width: 559px) {
+  .appt-form__grid { grid-template-columns: minmax(0, 1fr); }
+  .appt-form__send .btn { width: 100%; }
+}
+
+/* ---------- Side: photo and "What happens next" ---------- */
+.appt-side {
+  background: var(--abyss);
+  color: var(--salt);
+}
+
+.appt-side__figure { margin: 0; }
+.appt-side__media { aspect-ratio: 4 / 5; }
+/* Keep the villas and the start of the jetty in frame at every crop. */
+.appt-side__media img { object-position: 50% 42%; }
+
+.appt-side__caption {
+  margin: 0;
+  padding: var(--space-s) var(--gutter) 0;
+  color: var(--foam);
+}
+
+.appt-next { padding: clamp(2rem, 6vw, 3rem) var(--gutter) clamp(3rem, 8vw, 4.5rem); }
+.appt-next__title {
+  margin-bottom: var(--space-m);
+  font-size: var(--step-2);
+}
+
+.appt-step {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: var(--space-s);
+  padding-block: 1rem;
+  border-top: 1px solid var(--line-light);
+}
+.appt-step__num {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--marigold); /* allowed: highlight on a dark surface */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.appt-step__title {
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.appt-step__text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--foam);
+  text-wrap: balance; /* no "the call." left alone on the last line */
+}
+
+/* Tablets: photo and steps side by side under the form. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .appt-side {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .appt-side__figure { display: flex; flex-direction: column; }
+  .appt-side__media { flex: 1; aspect-ratio: auto; min-height: 24rem; }
+  .appt-side__caption { padding: var(--space-s) var(--space-m) var(--space-m) var(--gutter); }
+  .appt-next { align-self: center; padding-left: clamp(1.5rem, 4vw, 2.5rem); }
+}
+
+/* Desktop: true split screen. The side bleeds to the right edge and stays
+   in view (sticky) while the form scrolls past it. */
+@media (min-width: 1024px) {
+  .appt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(46vw, 760px);
+    align-items: start;
+    /* Line the form up with .container on wide screens. */
+    padding-left: max(var(--gutter), (100% - var(--max)) / 2);
+  }
+
+  .appt-main {
+    width: auto;
+    max-width: 46rem;
+    margin: 0;
+    padding-right: clamp(2.5rem, 5vw, 6rem);
+  }
+
+  .appt-side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 38rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .appt-side__figure { position: absolute; inset: 0; }
+  .appt-side__media { height: 100%; aspect-ratio: auto; }
+
+  /* Caption sits at the foot of the photo, as on the inner-page heroes. */
+  .appt-side__caption {
+    position: absolute;
+    z-index: 1;
+    left: clamp(2rem, 3.5vw, 3.5rem);
+    right: clamp(2rem, 3.5vw, 3.5rem);
+    bottom: 0;
+    padding: var(--space-s) 0 var(--space-m);
+    border-top: 1px solid var(--line-light);
+  }
+
+  /* The steps sit on the jetty's planks. The dark fade keeps the text
+     readable whatever part of the photo is behind it. */
+  .appt-next {
+    position: relative;
+    padding: clamp(6rem, 16vh, 10rem) clamp(2rem, 3.5vw, 3.5rem) 4.5rem;
+    background: linear-gradient(to top,
+      rgba(14, 35, 38, 0.94) 0%,
+      rgba(14, 35, 38, 0.88) 62%,
+      rgba(14, 35, 38, 0) 100%);
   }
 }
-

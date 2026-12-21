@@ -57,43 +57,135 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <!-- Appointment request form -->
-    <section class="section">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Appointment Request</p>
-          <h1>Let's Design Your Perfect Escape</h1>
+    <section class="appt" aria-labelledby="appt-title">
+      <div class="appt-main">
+        <h1 class="appt-title" id="appt-title" data-split="hero">Book a consultation</h1>
+        <p class="lead appt-lead">Talk to one of our planners for 30 minutes, free and with no obligation to book. Tell us a little about the trip and we&rsquo;ll take it from there.</p>
+
+        <!-- Shown by js/appointment.js when the visitor saved places on the destinations page. -->
+        <div class="appt-note" id="itinerary-note" hidden>
+          <p>Saved in your itinerary: <strong data-itinerary-places></strong></p>
+          <a class="link" href="destinations.html">Edit itinerary</a>
         </div>
-        <form id="appointment-form" class="floating-form glass-panel" novalidate data-reveal>
-          <div class="floating-field">
-            <input id="name" name="name" type="text" placeholder=" " required>
-            <label for="name">Full Name</label>
-            <small class="error-message"></small>
+
+        <form id="appointment-form" class="appt-form" novalidate>
+          <fieldset class="appt-form__group">
+            <legend class="appt-form__legend">Your details</legend>
+            <div class="appt-form__grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required
+                       aria-describedby="name-error" data-msg-required="Enter your full name.">
+                <p class="field-error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required
+                       aria-describedby="email-error" data-msg-required="Enter your email address.">
+                <p class="field-error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required
+                       aria-describedby="phone-error" data-msg-required="Enter your phone number.">
+                <p class="field-error" id="phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input id="date" name="date" type="date" required
+                       aria-describedby="date-error" data-msg-required="Choose a date for the call.">
+                <p class="field-error" id="date-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="appt-form__group">
+            <legend class="appt-form__legend">Your trip</legend>
+            <div class="appt-form__grid">
+              <div class="field appt-form__wide">
+                <label for="interest">Where are you thinking of? <span class="appt-optional">(optional)</span></label>
+                <select id="interest" name="interest" aria-describedby="interest-error">
+                  <option value="">Not sure yet</option>
+                  <option value="santorini">Santorini</option>
+                  <option value="maldives">Maldives</option>
+                  <option value="swiss">Swiss Alps</option>
+                  <option value="bali">Bali</option>
+                  <option value="africa">Serengeti</option>
+                  <option value="paris">Paris</option>
+                  <option value="iceland">Iceland</option>
+                  <option value="dubai">Dubai</option>
+                  <option value="tokyo">Tokyo</option>
+                </select>
+                <p class="field-error" id="interest-error"></p>
+              </div>
+              <div class="field">
+                <label for="party">Travelers <span class="appt-optional">(optional)</span></label>
+                <input id="party" name="party" type="number" min="1" max="20" inputmode="numeric"
+                       aria-describedby="party-error">
+                <p class="field-error" id="party-error"></p>
+              </div>
+              <div class="field">
+                <label for="budget">Budget per traveler <span class="appt-optional">(optional)</span></label>
+                <select id="budget" name="budget" aria-describedby="budget-error">
+                  <option value="">Not sure yet</option>
+                  <option value="under-3000">Under $3,000</option>
+                  <option value="3000-6000">$3,000 to $6,000</option>
+                  <option value="6000-10000">$6,000 to $10,000</option>
+                  <option value="over-10000">Over $10,000</option>
+                </select>
+                <p class="field-error" id="budget-error"></p>
+              </div>
+              <div class="field appt-form__wide">
+                <label for="notes">Tell us about the trip</label>
+                <textarea id="notes" name="notes" rows="5" required
+                          placeholder="Who is coming, roughly when, and what you would love to do there."
+                          aria-describedby="notes-error" data-msg-required="Tell us a little about the trip. A sentence or two is enough."></textarea>
+                <p class="field-error" id="notes-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="appt-form__send">
+            <button class="btn btn--primary" type="submit">Send request</button>
+            <p class="appt-form__privacy">We use your details only to plan this trip.</p>
           </div>
-          <div class="floating-field">
-            <input id="email" name="email" type="email" placeholder=" " required>
-            <label for="email">Email Address</label>
-            <small class="error-message"></small>
-          </div>
-          <div class="floating-field">
-            <input id="phone" name="phone" type="tel" placeholder=" " required>
-            <label for="phone">Phone Number</label>
-            <small class="error-message"></small>
-          </div>
-          <div class="floating-field">
-            <input id="date" name="date" type="date" placeholder=" " required>
-            <label for="date">Preferred Date</label>
-            <small class="error-message"></small>
-          </div>
-          <div class="floating-field full">
-            <textarea id="notes" name="notes" rows="5" placeholder=" " required></textarea>
-            <label for="notes">Travel Preferences / Notes</label>
-            <small class="error-message"></small>
-          </div>
-          <button type="submit" class="btn btn-ripple">Send Request</button>
-          <p id="appointment-feedback" class="form-feedback" aria-live="polite"></p>
+          <p id="appointment-feedback" class="form-feedback appt-form__feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
+
+      <aside class="appt-side" aria-labelledby="next-title">
+        <figure class="appt-side__figure">
+          <div class="media appt-side__media" data-reveal="clip">
+            <img src="https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&q=80&w=1200"
+                 srcset="https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&q=80&w=600 600w, https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&q=80&w=900 900w, https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&q=80&w=1600 1600w"
+                 sizes="(min-width: 1024px) 46vw, (min-width: 640px) 42vw, 100vw"
+                 alt="A wooden jetty over turquoise water leading to thatched overwater villas in the Maldives"
+                 width="1200" height="1680" fetchpriority="high">
+          </div>
+          <figcaption class="caption appt-side__caption"><span>Overwater villas, Maldives</span></figcaption>
+        </figure>
+
+        <div class="appt-next">
+          <h2 class="appt-next__title" id="next-title">What happens next</h2>
+          <ol class="appt-steps">
+            <li class="appt-step">
+              <span class="appt-step__num" aria-hidden="true">01</span>
+              <h3 class="appt-step__title">We confirm a time</h3>
+              <p class="appt-step__text">A planner emails you within one working day.</p>
+            </li>
+            <li class="appt-step">
+              <span class="appt-step__num" aria-hidden="true">02</span>
+              <h3 class="appt-step__title">A 30-minute call</h3>
+              <p class="appt-step__text">With a planner who knows your destination well.</p>
+            </li>
+            <li class="appt-step">
+              <span class="appt-step__num" aria-hidden="true">03</span>
+              <h3 class="appt-step__title">Your first itinerary</h3>
+              <p class="appt-step__text">Day by day, with prices, within 48 hours of the call.</p>
+            </li>
+          </ol>
+        </div>
+      </aside>
     </section>
   </main>
 
