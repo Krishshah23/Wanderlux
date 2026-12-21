@@ -819,3 +819,15 @@
 
 /* SplitText line masks */
 .split-line-mask { overflow: clip; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+
+/* ---------- Focus ring on dark surfaces ----------
+   base.css draws an Abyss ring; on Lagoon, Abyss and dark photos it switches
+   to Marigold (about 7:1 on Lagoon). */
+.section--dark :focus-visible,
+.section--abyss :focus-visible,
+.on-dark :focus-visible,
+.page-hero :focus-visible,
+.site-footer :focus-visible,
+.mobile-menu :focus-visible,
+.site-header--overlay:not(.is-scrolled) :focus-visible,
+.menu-open .site-header :focus-visible { outline-color: var(--marigold); }

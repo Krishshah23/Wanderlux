@@ -43,6 +43,18 @@ Layout: `.container` (max 1440 with gutters), `.container--narrow` (980), `.grid
 `.section`, `.section--tight`, `.section--mist`, `.section--dark`, `.section--abyss`, `.on-dark`.
 Motion: `--ease-out` cubic-bezier(.16,1,.3,1), `--ease-in-out`.
 
+**Focus ring.** `:focus-visible` draws a 2px Abyss outline (about 14:1 on Salt). Inside
+`.section--dark`, `.section--abyss`, `.on-dark`, `.page-hero`, the footer, the mobile menu and the
+transparent header it switches to Marigold (about 7:1 on Lagoon). Marigold on Salt or Mist is only
+about 2:1, below the 3:1 WCAG asks of focus indicators, so a light panel inside a dark area (a form
+card on a photo, for example) sets `outline-color: var(--abyss)` again. Fields show focus with their
+underline instead of an outline.
+
+**List reset.** base.css resets classed lists with `:where(ul[class], ol[class])`, which has zero
+specificity, so a single class such as `.my-list { margin-top: 2rem }` wins. (It used to be
+`ul[class]`, which silently beat one-class rules; some page CSS still uses two-class selectors from
+that time, which is harmless.)
+
 ## 3. Copy rules
 
 - Sentence case everywhere. **No all-caps labels**, no tracked-out eyebrows above headings. Most

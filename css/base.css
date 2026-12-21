@@ -96,15 +96,17 @@ input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 p, h1, h2, h3, h4, figure, blockquote, dl, dd { margin: 0; }
-ul[class], ol[class] { margin: 0; padding: 0; list-style: none; }
+:where(ul[class], ol[class]) { margin: 0; padding: 0; list-style: none; }
 address { font-style: normal; }
 table { border-collapse: collapse; }
 [hidden] { display: none !important; }
 
 ::selection { background: var(--marigold); color: var(--abyss); }
 
+/* Abyss on light surfaces (about 14:1 on Salt). Dark surfaces switch to
+   Marigold in components.css, because Marigold on Salt is only about 2:1. */
 :focus-visible {
-  outline: 2px solid var(--marigold);
+  outline: 2px solid var(--abyss);
   outline-offset: 3px;
   border-radius: 2px;
 }
