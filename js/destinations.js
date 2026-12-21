@@ -1,104 +1,277 @@
-// Destinations page logic: filtering, sorting, and itinerary persistence.
-const destinationSearch = document.getElementById("search-destination");
-const destinationThemeFilter = document.getElementById("filter-theme");
-const destinationSort = document.getElementById("sort-price");
-const destinationGrid = document.getElementById("service-grid");
-const itineraryList = document.getElementById("itinerary-list");
-const itineraryCount = document.getElementById("itinerary-count");
-const clearItineraryBtn = document.getElementById("clear-itinerary");
+// Destinations page: search, theme filter and price sort for the nine places,
+// plus the itinerary, a shortlist kept in localStorage and shown in a drawer.
+// Depends on js/main.js (window.WL) for scrolling and the drawer.
+(() => {
+  const list = document.getElementById("dest-list");
+  if (!list) return;
 
-if (destinationGrid) {
-  const cards = Array.from(destinationGrid.querySelectorAll(".service-card"));
-  const itineraryKey = "wanderlux_itinerary";
-  let itinerary = JSON.parse(localStorage.getItem(itineraryKey) || "[]");
+  const WL = window.WL;
+  const STORAGE_KEY = "wanderlux_itinerary";
 
-  const renderItinerary = () => {
-    if (!itineraryList || !itineraryCount) return;
-    itineraryList.innerHTML = "";
-    itineraryCount.textContent = String(itinerary.length);
+  // The order in the HTML is the "Recommended" order; keep a copy of it.
+  const cards = [...list.querySelectorAll(".dest-card")];
 
-    if (!itinerary.length) {
-      const emptyItem = document.createElement("li");
-      emptyItem.textContent = "No destinations selected yet.";
-      itineraryList.appendChild(emptyItem);
-      return;
-    }
+  const header = document.querySelector(".site-header");
+  const toolbar = document.querySelector(".dest-toolbar");
+  const searchInput = document.getElementById("search-destination");
+  const chips = [...document.querySelectorAll("[data-theme-filter]")];
+  const sortSelect = document.getElementById("sort-price");
+  const results = document.getElementById("dest-results");
+  const empty = document.getElementById("dest-empty");
+  const emptyMessage = document.getElementById("dest-empty-message");
+  const emptyHint = document.getElementById("dest-empty-hint");
+  const resetButton = document.getElementById("reset-filters");
 
-    itinerary.forEach((item) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<span>${item.name}</span><button type="button" class="remove-item" data-name="${item.name}" aria-label="Remove ${item.name}">✕</button>`;
-      itineraryList.appendChild(li);
-    });
-  };
+  const drawer = document.getElementById("itinerary-drawer");
+  const toggle = document.getElementById("itinerary-toggle");
+  const countEl = document.getElementById("itinerary-count");
+  const itemsEl = document.getElementById("itinerary-list");
+  const drawerEmpty = document.getElementById("itinerary-empty");
+  const clearButton = document.getElementById("clear-itinerary");
+  const closeButton = drawer.querySelector("[data-drawer-close]");
+  const status = document.getElementById("itinerary-status");
 
-  const saveItinerary = () => {
-    localStorage.setItem(itineraryKey, JSON.stringify(itinerary));
-    renderItinerary();
-  };
+  const price = (card) => Number(card.dataset.price);
 
-  // Applies text/theme filters and optional price sorting in-place.
-  const filterAndSortCards = () => {
-    const searchValue = (destinationSearch?.value || "").trim().toLowerCase();
-    const selectedTheme = destinationThemeFilter?.value || "all";
-    const sortValue = destinationSort?.value || "none";
+  // Height of what is pinned to the top of the screen, so scrolled-to content isn't hidden under it.
+  const stickyOffset = () => (header ? header.offsetHeight : 0) + toolbar.offsetHeight + 16;
+
+  // ---------- Search, filter and sort ----------
+
+  // Lower case without accents, so "ile" also finds "Île-de-France".
+  const normalize = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+  // A search matches the place name or its region (which includes the country).
+  const searchText = new Map(cards.map((card) => {
+    const region = card.querySelector(".dest-card__region");
+    return [card, normalize(`${card.dataset.name} ${region ? region.textContent : ""}`)];
+  }));
+
+  let theme = "all";
+
+  function applyFilters() {
+    const query = normalize(searchInput.value);
+    let shown = 0;
 
     cards.forEach((card) => {
-      const cardName = (card.dataset.name || "").toLowerCase();
-      const cardTheme = card.dataset.theme || "";
-      const matchesSearch = !searchValue || cardName.includes(searchValue);
-      const matchesTheme = selectedTheme === "all" || cardTheme === selectedTheme;
-      card.classList.toggle("hidden", !(matchesSearch && matchesTheme));
+      const match = (theme === "all" || card.dataset.theme === theme) && searchText.get(card).includes(query);
+      card.hidden = !match;
+      if (match) shown += 1;
     });
 
-    const visibleCards = cards.filter((card) => !card.classList.contains("hidden"));
-    visibleCards.sort((a, b) => {
-      const priceA = Number(a.dataset.price || 0);
-      const priceB = Number(b.dataset.price || 0);
-      if (sortValue === "low") return priceA - priceB;
-      if (sortValue === "high") return priceB - priceA;
-      return 0;
+    // Sort a copy so `cards` keeps the recommended order for "none".
+    // Array sort is stable, so places with the same price keep that order too.
+    const order = [...cards];
+    if (sortSelect.value === "low") order.sort((a, b) => price(a) - price(b));
+    if (sortSelect.value === "high") order.sort((a, b) => price(b) - price(a));
+    order.forEach((card) => list.appendChild(card)); // appendChild moves a node that is already in the list
+
+    results.textContent = `Showing ${shown} of ${cards.length} places`;
+    empty.hidden = shown > 0;
+    if (!shown) {
+      // textContent, never innerHTML: the search text is whatever the visitor typed.
+      emptyMessage.textContent = `No places match “${searchInput.value.trim()}”.`;
+      emptyHint.textContent = theme === "all"
+        ? "Try a country or a region, or show all nine again."
+        : `You are only looking at ${theme} trips. Show all nine to search every place.`;
+    }
+
+    // Cards moved, so scroll-triggered animations need fresh positions.
+    if (WL.motion && window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  // After a change made while scrolled down the list, bring its first card back into view.
+  function showResultsTop() {
+    if (results.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom) {
+      WL.scrollTo(results, { offset: -stickyOffset() });
+    }
+  }
+
+  function update() {
+    applyFilters();
+    // Wait a frame: when the list gets shorter the browser clamps the scroll
+    // position, and Lenis only learns the new position from that scroll event.
+    window.requestAnimationFrame(showResultsTop);
+  }
+
+  function setTheme(value) {
+    theme = value;
+    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.themeFilter === value)));
+  }
+
+  searchInput.addEventListener("input", update);
+  sortSelect.addEventListener("change", update);
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    setTheme(chip.dataset.themeFilter);
+    update();
+  }));
+
+  resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    sortSelect.value = "none";
+    setTheme("all");
+    applyFilters();
+    // The reset button disappears with the empty state, so give focus a sensible home.
+    searchInput.focus();
+  });
+
+  // ---------- Itinerary ----------
+
+  // Reads the saved shortlist. Anything unexpected (not JSON, not an array,
+  // items without a name) is skipped, so old or broken data never breaks the page.
+  function loadItinerary() {
+    let data;
+    try {
+      data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (err) {
+      return [];
+    }
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter((item) => item && typeof item.name === "string" && item.name.trim())
+      .map((item) => ({
+        name: item.name.trim(),
+        theme: typeof item.theme === "string" ? item.theme : "",
+        price: Number(item.price) > 0 ? Number(item.price) : null,
+      }));
+  }
+
+  function saveItinerary() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itinerary));
+    } catch (err) {
+      // Storage full or blocked (private mode): the list still works until the page closes.
+    }
+  }
+
+  let itinerary = loadItinerary();
+
+  const cardFor = (name) => cards.find((card) => card.dataset.name === name);
+  const isSaved = (name) => itinerary.some((item) => item.name === name);
+
+  function announce(message) {
+    status.textContent = message;
+  }
+
+  // One row in the drawer. Stored names are shown with textContent so they stay plain text.
+  function itemRow(item, index) {
+    const li = document.createElement("li");
+    li.className = "dest-drawer__item";
+
+    const name = document.createElement("p");
+    name.className = "dest-drawer__name";
+    name.textContent = item.name;
+    li.append(name);
+
+    const card = cardFor(item.name);
+    const region = card && card.querySelector(".dest-card__region");
+    if (region) {
+      const where = document.createElement("p");
+      where.className = "dest-drawer__meta";
+      where.textContent = region.textContent;
+      li.append(where);
+    }
+    if (item.price) {
+      const rate = document.createElement("p");
+      rate.className = "dest-drawer__meta";
+      rate.textContent = `From $${item.price.toLocaleString("en-US")} a day`;
+      li.append(rate);
+    }
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn--sm btn--ghost remove-item";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${item.name}`);
+    remove.addEventListener("click", () => removeAt(index));
+    li.append(remove);
+
+    return li;
+  }
+
+  // Draws everything that depends on the itinerary: count, drawer list and card buttons.
+  function render() {
+    countEl.textContent = String(itinerary.length);
+    itemsEl.replaceChildren(...itinerary.map(itemRow));
+    drawerEmpty.hidden = itinerary.length > 0;
+    clearButton.disabled = itinerary.length === 0;
+
+    cards.forEach((card) => {
+      const button = card.querySelector(".itinerary-btn");
+      const saved = isSaved(card.dataset.name);
+      button.setAttribute("aria-pressed", String(saved));
+      button.textContent = saved ? "In your itinerary" : "Add to itinerary";
     });
-    visibleCards.forEach((card) => destinationGrid.appendChild(card));
-  };
+  }
 
-  destinationSearch?.addEventListener("input", filterAndSortCards);
-  destinationThemeFilter?.addEventListener("change", filterAndSortCards);
-  destinationSort?.addEventListener("change", filterAndSortCards);
-
-  // Handles add/remove actions via event delegation.
-  destinationGrid.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const addBtn = target.closest(".itinerary-btn");
-    if (!addBtn) return;
-    const card = addBtn.closest(".service-card");
-    if (!card) return;
-
-    const name = card.dataset.name || "";
-    const theme = card.dataset.theme || "";
-    const price = Number(card.dataset.price || 0);
-    if (!name) return;
-    if (itinerary.some((item) => item.name === name)) return;
-    itinerary.push({ name, theme, price });
+  function commit() {
     saveItinerary();
+    render();
+  }
+
+  function add(card) {
+    itinerary.push({ name: card.dataset.name, theme: card.dataset.theme, price: price(card) });
+    commit();
+    announce(`${card.dataset.name} added to your itinerary.`);
+    // A small bump on the counter shows where the place went.
+    if (WL.motion && window.gsap) {
+      window.gsap.fromTo(countEl, { scale: 1.45 }, { scale: 1, duration: 0.6, ease: "back.out(3)" });
+    }
+  }
+
+  function removeAt(index) {
+    const [removed] = itinerary.splice(index, 1);
+    commit();
+    announce(`${removed.name} removed from your itinerary.`);
+    // The focused button was just removed: move focus to the next one, or to Close.
+    const buttons = itemsEl.querySelectorAll(".remove-item");
+    (buttons[Math.min(index, buttons.length - 1)] || closeButton).focus();
+  }
+
+  // "Add to itinerary" on a card; once saved, the same button opens the drawer instead.
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".itinerary-btn");
+    if (!button) return;
+    const card = button.closest(".dest-card");
+    if (isSaved(card.dataset.name)) {
+      WL.openDrawer(drawer, button);
+    } else {
+      add(card);
+    }
   });
 
-  itineraryList?.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const removeBtn = target.closest(".remove-item");
-    if (!removeBtn) return;
-    const name = removeBtn.getAttribute("data-name") || "";
-    itinerary = itinerary.filter((item) => item.name !== name);
-    saveItinerary();
-  });
+  toggle.addEventListener("click", () => WL.openDrawer(drawer, toggle));
 
-  clearItineraryBtn?.addEventListener("click", () => {
+  clearButton.addEventListener("click", () => {
     itinerary = [];
-    saveItinerary();
+    commit();
+    announce("Your itinerary is empty.");
+    closeButton.focus(); // "Clear all" is now disabled and can't keep focus
   });
 
-  // Initial render from persisted localStorage data.
-  filterAndSortCards();
-  renderItinerary();
-}
+  // Keep several open tabs in step.
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      itinerary = loadItinerary();
+      render();
+    }
+  });
+
+  // ---------- Arriving at a place (destinations.html#bali) ----------
+  function showTarget({ immediate }) {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const card = id && document.getElementById(id);
+    if (!card || !card.classList.contains("dest-card") || card.hidden) return;
+    WL.scrollTo(card, { immediate, offset: -stickyOffset() });
+    card.classList.add("is-target");
+    window.setTimeout(() => card.classList.remove("is-target"), 2400);
+  }
+
+  // On "load" so images and fonts have settled; this runs after main.js's own
+  // load handler, which doesn't know about the sticky toolbar.
+  window.addEventListener("load", () => showTarget({ immediate: true }));
+  window.addEventListener("hashchange", () => showTarget({ immediate: false }));
+
+  applyFilters();
+  render();
+})();

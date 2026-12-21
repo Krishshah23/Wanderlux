@@ -57,114 +57,367 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <!-- Page intro -->
-    <section class="page-hero">
+    <section class="page-hero dest-hero" aria-labelledby="page-title">
+      <div class="page-hero__media">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80"
+             srcset="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80 1200w,
+                     https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=80 1800w,
+                     https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" alt="" width="2400" height="1600" data-parallax="0.6" fetchpriority="high">
+      </div>
       <div class="container">
-        <p class="eyebrow">Destinations & Services</p>
-        <h1>Interactive Escapes Built for Every Travel Mood</h1>
+        <div class="page-hero__inner">
+          <h1 class="page-hero__title" id="page-title" data-split="hero">Destinations</h1>
+          <p class="page-hero__intro">Nine places, each planned by someone on our team who has been. Compare daily rates, filter by the kind of trip you want and save a shortlist for your first call.</p>
+        </div>
+        <p class="page-hero__caption caption"><span>Overwater villas, Maldives</span><span class="coords">5.12°N 73.07°E</span></p>
       </div>
     </section>
 
-    <!-- Destination explorer + itinerary builder -->
-    <section class="section">
-      <div class="container">
-        <div class="feature-toolbar glass-panel" data-reveal>
-          <div class="toolbar-field">
-            <label for="search-destination">Search</label>
-            <input id="search-destination" type="search" placeholder="Search destination...">
-          </div>
-          <div class="toolbar-field">
-            <label for="filter-theme">Theme</label>
-            <select id="filter-theme">
-              <option value="all">All</option>
-              <option value="wellness">Wellness</option>
-              <option value="adventure">Adventure</option>
-              <option value="city">City</option>
-              <option value="nature">Nature</option>
-            </select>
-          </div>
-          <div class="toolbar-field">
-            <label for="sort-price">Sort by Price</label>
-            <select id="sort-price">
-              <option value="none">Default</option>
-              <option value="low">Low to High</option>
-              <option value="high">High to Low</option>
-            </select>
-          </div>
+    <!-- Search, filter and sort. Sticky under the header; hidden without JavaScript
+         because none of these controls can work without it. -->
+    <div class="dest-toolbar">
+      <div class="container dest-toolbar__inner">
+        <div class="dest-search">
+          <label class="sr-only" for="search-destination">Search</label>
+          <svg class="dest-search__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <input id="search-destination" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
         </div>
 
-        <div class="experience-layout">
-          <div class="service-grid" id="service-grid">
-            <article class="service-card" data-reveal data-theme="wellness" data-price="220" data-name="Bali Serenity">
-            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80" alt="Bali tropical resort and pool">
-            <div class="service-overlay">
-              <h3>Bali Serenity</h3>
-              <p>Wellness retreats and private villa stays.</p>
-              <p class="meta-line">$220 / day · Wellness</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-theme="adventure" data-price="340" data-name="African Safari">
-            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80" alt="Safari wildlife in African landscape">
-            <div class="service-overlay">
-              <h3>African Safari</h3>
-              <p>Luxury lodges and curated wildlife expeditions.</p>
-              <p class="meta-line">$340 / day · Adventure</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-theme="city" data-price="300" data-name="Paris Signature">
-            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80" alt="Paris city view and Eiffel tower">
-            <div class="service-overlay">
-              <h3>Paris Signature</h3>
-              <p>Bespoke city tours and Michelin experiences.</p>
-              <p class="meta-line">$300 / day · City</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-theme="nature" data-price="310" data-name="Iceland Aurora">
-            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80" alt="Icelandic aurora over winter landscape">
-            <div class="service-overlay">
-              <h3>Iceland Aurora</h3>
-              <p>Glacier adventures and glass igloo nights.</p>
-              <p class="meta-line">$310 / day · Nature</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-theme="city" data-price="360" data-name="Dubai Elite">
-            <img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60f?auto=format&fit=crop&w=1200&q=80" alt="Dubai skyline and luxury architecture">
-            <div class="service-overlay">
-              <h3>Dubai Elite</h3>
-              <p>Skyline suites, yacht evenings, and desert luxe.</p>
-              <p class="meta-line">$360 / day · City</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          <article class="service-card" data-reveal data-theme="city" data-price="280" data-name="Tokyo Pulse">
-            <img src="https://images.unsplash.com/photo-1521292270410-a8c4d716d518?auto=format&fit=crop&w=1200&q=80" alt="Tokyo neon city street at night">
-            <div class="service-overlay">
-              <h3>Tokyo Pulse</h3>
-              <p>Urban culture trails with premium hospitality.</p>
-              <p class="meta-line">$280 / day · City</p>
-              <button class="btn btn-ripple itinerary-btn" type="button">Add to Itinerary</button>
-            </div>
-          </article>
-          </div>
-
-          <aside class="itinerary-panel glass-panel" data-reveal>
-            <h2>Your Itinerary</h2>
-            <p class="itinerary-hint">Add destinations and build your shortlist.</p>
-            <ul id="itinerary-list" aria-live="polite"></ul>
-            <div class="itinerary-summary">
-              <span>Total Picks:</span>
-              <strong id="itinerary-count">0</strong>
-            </div>
-            <button id="clear-itinerary" class="btn btn-secondary" type="button">Clear Itinerary</button>
-          </aside>
+        <div class="dest-themes" role="group" aria-label="Kind of trip">
+          <button class="chip" type="button" data-theme-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-theme-filter="island" aria-pressed="false">Island</button>
+          <button class="chip" type="button" data-theme-filter="wellness" aria-pressed="false">Wellness</button>
+          <button class="chip" type="button" data-theme-filter="adventure" aria-pressed="false">Adventure</button>
+          <button class="chip" type="button" data-theme-filter="nature" aria-pressed="false">Nature</button>
+          <button class="chip" type="button" data-theme-filter="city" aria-pressed="false">City</button>
         </div>
+
+        <div class="dest-sort">
+          <label for="sort-price">Sort</label>
+          <select id="sort-price">
+            <option value="none">Recommended</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+
+        <button class="btn btn--sm dest-toggle" id="itinerary-toggle" type="button" aria-controls="itinerary-drawer" aria-expanded="false">
+          <svg class="dest-toggle__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 2.75h9v14.5L10 14l-4.5 3.25z"/></svg>
+          <span class="dest-toggle__label">Your itinerary</span>
+          <span class="dest-toggle__count" id="itinerary-count">0</span>
+        </button>
       </div>
-    </section>
+    </div>
+
+    <div class="container dest-index">
+      <p class="dest-results" id="dest-results" aria-live="polite">Showing 9 of 9 places</p>
+
+      <div class="dest-list" id="dest-list">
+          <article class="dest-card" id="santorini" data-key="santorini" data-name="Santorini" data-theme="island" data-price="340" aria-labelledby="santorini-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media" data-reveal="clip">
+                <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="White houses of Oia stepping down the caldera at golden hour" width="1400" height="933" loading="lazy" data-parallax="0.4">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">36.42°N 25.43°E</span>
+                <span class="dest-card__clock"><time data-tz="Europe/Athens">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="santorini-name">Santorini</h2>
+              <p class="dest-card__region">Cyclades, Greece</p>
+              <p class="dest-card__line">Caldera suites and sunset sailing</p>
+              <ul class="dest-card__highlights">
+              <li>A caldera-view suite in Imerovigli, a quiet walk from Oia</li>
+              <li>A sunset sail to the hot springs below the volcano</li>
+              <li>Assyrtiko tasting at a family winery in Pyrgos</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$340</strong> a day</p>
+                <span class="tag">Island</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="maldives" data-key="maldives" data-name="Maldives" data-theme="island" data-price="480" aria-labelledby="maldives-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media" data-reveal="clip">
+                <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="A row of overwater bungalows on a still turquoise lagoon" width="1400" height="933" loading="lazy" data-parallax="0.4">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">5.12°N 73.07°E</span>
+                <span class="dest-card__clock"><time data-tz="Indian/Maldives">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="maldives-name">Maldives</h2>
+              <p class="dest-card__region">Baa Atoll, Maldives</p>
+              <p class="dest-card__line">Overwater villas on a quiet atoll</p>
+              <ul class="dest-card__highlights">
+              <li>An overwater villa with steps down to the house reef</li>
+              <li>Manta rays at Hanifaru Bay from May to November</li>
+              <li>A seaplane from Malé, timed to land in daylight</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$480</strong> a day</p>
+                <span class="tag">Island</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="swiss" data-key="swiss" data-name="Swiss Alps" data-theme="nature" data-price="400" aria-labelledby="swiss-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="Chalets in the Lauterbrunnen valley below sheer waterfall cliffs" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">46.59°N 7.91°E</span>
+                <span class="dest-card__clock"><time data-tz="Europe/Zurich">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="swiss-name">Swiss Alps</h2>
+              <p class="dest-card__region">Bernese Oberland, Switzerland</p>
+              <p class="dest-card__line">Chalets, glacier trains and alpine lakes</p>
+              <ul class="dest-card__highlights">
+              <li>A chalet in car-free Wengen, above Lauterbrunnen</li>
+              <li>The cog railway up to Jungfraujoch, Europe’s highest station</li>
+              <li>A morning boat across turquoise Lake Brienz</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$400</strong> a day</p>
+                <span class="tag">Nature</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="bali" data-key="bali" data-name="Bali" data-theme="wellness" data-price="260" aria-labelledby="bali-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="Green rice terraces cut into the jungle" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">8.51°S 115.26°E</span>
+                <span class="dest-card__clock"><time data-tz="Asia/Makassar">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="bali-name">Bali</h2>
+              <p class="dest-card__region">Ubud, Indonesia</p>
+              <p class="dest-card__line">Jungle villas and temple mornings</p>
+              <ul class="dest-card__highlights">
+              <li>A villa above the Ayung River gorge</li>
+              <li>A sunrise walk through the Tegallalang rice terraces</li>
+              <li>A water blessing at Tirta Empul with a local guide</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$260</strong> a day</p>
+                <span class="tag">Wellness</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="africa" data-key="africa" data-name="Serengeti" data-theme="adventure" data-price="340" aria-labelledby="africa-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="A giraffe beside an acacia tree at dusk" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">2.33°S 34.83°E</span>
+                <span class="dest-card__clock"><time data-tz="Africa/Dar_es_Salaam">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="africa-name">Serengeti</h2>
+              <p class="dest-card__region">Serengeti, Tanzania</p>
+              <p class="dest-card__line">Tented camps and the Great Migration</p>
+              <ul class="dest-card__highlights">
+              <li>A mobile tented camp that moves with the herds</li>
+              <li>Dawn and dusk game drives with a private guide</li>
+              <li>A balloon flight over the plains at sunrise</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$340</strong> a day</p>
+                <span class="tag">Adventure</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="paris" data-key="paris" data-name="Paris" data-theme="city" data-price="300" aria-labelledby="paris-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="The Eiffel Tower and the Seine at dusk" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">48.86°N 2.35°E</span>
+                <span class="dest-card__clock"><time data-tz="Europe/Paris">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="paris-name">Paris</h2>
+              <p class="dest-card__region">Île-de-France, France</p>
+              <p class="dest-card__line">Left Bank hotels and private ateliers</p>
+              <ul class="dest-card__highlights">
+              <li>A Left Bank hotel in Saint-Germain-des-Prés</li>
+              <li>Private visits to a perfumer’s and a milliner’s atelier</li>
+              <li>A Saturday market walk with a Paris chef</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$300</strong> a day</p>
+                <span class="tag">City</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="iceland" data-key="iceland" data-name="Iceland" data-theme="nature" data-price="310" aria-labelledby="iceland-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="Green northern lights over glacier ice" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">63.42°N 19.01°W</span>
+                <span class="dest-card__clock"><time data-tz="Atlantic/Reykjavik">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="iceland-name">Iceland</h2>
+              <p class="dest-card__region">South Coast, Iceland</p>
+              <p class="dest-card__line">Glacier walks and northern lights</p>
+              <ul class="dest-card__highlights">
+              <li>A guided glacier walk on Sólheimajökull</li>
+              <li>Northern lights wake-up calls from September to April</li>
+              <li>Black sand at Reynisfjara and the Seljalandsfoss falls</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$310</strong> a day</p>
+                <span class="tag">Nature</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="dubai" data-key="dubai" data-name="Dubai" data-theme="city" data-price="360" aria-labelledby="dubai-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="The Dubai skyline and the Burj Khalifa at sunrise" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">25.20°N 55.27°E</span>
+                <span class="dest-card__clock"><time data-tz="Asia/Dubai">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="dubai-name">Dubai</h2>
+              <p class="dest-card__region">Dubai, United Arab Emirates</p>
+              <p class="dest-card__line">Desert camps and skyline suites</p>
+              <ul class="dest-card__highlights">
+              <li>A Downtown suite that faces the Burj Khalifa</li>
+              <li>A night at a camp in the Desert Conservation Reserve</li>
+              <li>An abra across the Creek to the old souks</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$360</strong> a day</p>
+                <span class="tag">City</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" id="tokyo" data-key="tokyo" data-name="Tokyo" data-theme="city" data-price="280" aria-labelledby="tokyo-name">
+            <figure class="dest-card__figure">
+              <div class="media dest-card__media">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80"
+                     srcset="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80 1400w"
+                     sizes="(min-width: 1000px) 70vw, 100vw"
+                     alt="A Tokyo shopping street lit by neon signs at night" width="1400" height="933" loading="lazy">
+              </div>
+              <figcaption class="caption dest-card__caption">
+                <span class="coords">35.68°N 139.69°E</span>
+                <span class="dest-card__clock"><time data-tz="Asia/Tokyo">--:--</time> local time</span>
+              </figcaption>
+            </figure>
+            <div class="dest-card__body">
+              <h2 class="dest-card__name" id="tokyo-name">Tokyo</h2>
+              <p class="dest-card__region">Tokyo, Japan</p>
+              <p class="dest-card__line">Ryokan nights and neon evenings</p>
+              <ul class="dest-card__highlights">
+              <li>A ryokan night with a hot spring bath</li>
+              <li>An izakaya evening in Shinjuku with a local guide</li>
+              <li>A day trip to Mount Fuji and Lake Kawaguchi</li>
+              </ul>
+              <div class="dest-card__foot">
+                <p class="dest-card__price">From <strong>$280</strong> a day</p>
+                <span class="tag">City</span>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+              </div>
+            </div>
+          </article>
+      </div>
+
+      <div class="dest-empty" id="dest-empty" hidden>
+        <p class="dest-empty__title" id="dest-empty-message">No places match your search.</p>
+        <p class="dest-empty__hint" id="dest-empty-hint">Try a country or a region, or show all nine again.</p>
+        <button class="btn" type="button" id="reset-filters">Show all nine</button>
+      </div>
+    </div>
   </main>
+
+  <div class="drawer-backdrop" data-drawer-backdrop="itinerary-drawer"></div>
+  <aside class="drawer dest-drawer" id="itinerary-drawer" role="dialog" aria-modal="true"
+         aria-labelledby="itinerary-title" tabindex="-1" inert>
+    <div class="drawer__head">
+      <h2 id="itinerary-title" class="h3">Your itinerary</h2>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close itinerary">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" data-lenis-prevent>
+      <div class="dest-drawer__empty" id="itinerary-empty">
+        <p class="dest-drawer__empty-title">Nothing saved yet.</p>
+        <p>Use “Add to itinerary” on any place. Your shortlist stays here, on this device, until your first call with a planner.</p>
+      </div>
+      <ul class="dest-drawer__list" id="itinerary-list"></ul>
+    </div>
+    <div class="drawer__foot">
+      <p class="dest-drawer__note">A planner prices the whole trip with you on the first call.</p>
+      <a class="btn btn--primary btn--block" href="appointment.html">Plan this trip</a>
+      <button class="btn btn--ghost btn--block" type="button" id="clear-itinerary">Clear all</button>
+    </div>
+  </aside>
+  <!-- Outside <main> so announcements still work while the drawer makes the page inert. -->
+  <p class="sr-only" id="itinerary-status" role="status" aria-live="polite"></p>
+
 
   <footer class="site-footer">
     <div class="container">
