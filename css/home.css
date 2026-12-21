@@ -116,6 +116,11 @@
 }
 .hero-planner .field > label { font-size: var(--step--1); }
 
+/* Dark photo: Marigold ring. The quick estimate bar is a light panel: Abyss. */
+.home-hero :focus-visible,
+.calc__intro :focus-visible { outline-color: var(--marigold); }
+.home-hero .hero-planner :focus-visible { outline-color: var(--abyss); }
+
 /* ---------- Intro statement ---------- */
 .intro__text {
   max-width: 24em;

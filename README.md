@@ -1,150 +1,88 @@
 # WanderLux
 
-WanderLux is a premium travel agency landing site built with plain HTML, CSS, and JavaScript. It presents a luxury travel brand with multiple destination pages, interactive trip planning tools, itinerary management, and validated contact/appointment forms.
+A concept website for a small travel agency whose planners only sell nine places they know
+first-hand. Built with plain HTML, CSS and JavaScript (no framework, no build step), with an
+editorial "travel magazine" design, smooth scrolling and scroll-driven animation.
 
-## Overview
+Live: https://wanderlux.kreesh.me
 
-The site is structured as a multi-page experience:
+## What's on the site
 
-- `index.html` for the homepage and trip cost calculator
-- `pages/destinations.html` for destination browsing and itinerary shortlisting
-- `pages/appointment.html` for booking a consultation
-- `pages/about.html` for the brand story and team
-- `pages/contact.html` for contact details and message form
+| Page | What you can do |
+| --- | --- |
+| Home (`index.html`) | Plan a trip from the hero bar, explore the nine places in the Atlas index (hover a place and the whole section becomes it, with live local time and coordinates), scroll the ways-to-travel strip, read a sample week in Santorini, read reviews, estimate a trip's cost and read the FAQ. |
+| Destinations (`pages/destinations.html`) | Search, filter by kind of trip, sort by price and save places to an itinerary drawer that persists in the browser. |
+| Book a consultation (`pages/appointment.html`) | Request a free call. The form is prefilled from your saved itinerary and validated in the browser. |
+| About (`pages/about.html`) | The team, how they work and what they believe. |
+| Contact (`pages/contact.html`) | Email, phone, office hours with a live "open now" status for New York, and a message form. |
 
-It uses shared styling and behavior through the `css/` and `js/` folders.
+## Design
 
-## Features
+- **Palette "sea and sun":** Salt `#f4f4f0`, Mist `#e2e9e6`, Lagoon `#123a3e`, Abyss `#0e2326`, Marigold `#e9a23b`.
+- **Type:** Bodoni Moda for headings (the didone look of travel and fashion magazines) and Schibsted Grotesk for text.
+- **Motion:** [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling and [GSAP](https://gsap.com) ScrollTrigger + SplitText for headline reveals, image reveals, parallax and the pinned horizontal section.
+- **Always readable:** content stays visible with JavaScript off, with "reduce motion" turned on, or if the animation libraries fail to load.
 
-- Responsive navigation with a mobile menu toggle
-- Intro loader and scroll reveal animations
-- Premium hero section with featured destinations
-- Interactive trip cost calculator
-- Destination search, theme filtering, and price sorting
-- Local itinerary builder with `localStorage` persistence
-- Appointment request form with validation
-- Contact form with validation and feedback messages
-- Embedded map on the contact page
-- Consistent luxury-inspired visual design across all pages
+The full design system (tokens, components with markup, motion rules, copy rules, data and a
+checked photo catalog) is in [`docs/design-system.md`](docs/design-system.md). The design brief and
+plan are in [`docs/superpowers/`](docs/superpowers).
 
-## Pages
-
-### Home
-
-The homepage introduces the WanderLux brand, highlights featured destinations, shows a destination price chart, lists office hours, answers common questions, and includes a trip budget estimator.
-
-### Destinations
-
-The destinations page lets visitors:
-
-- Search destinations by name
-- Filter by theme
-- Sort by price
-- Add destinations to a saved itinerary
-- Remove items individually or clear the list
-
-### Appointment
-
-The appointment page contains a consultation request form with fields for name, email, phone number, preferred date, and travel notes.
-
-### About
-
-The about page explains the brand mission and introduces the team behind WanderLux.
-
-### Contact
-
-The contact page provides business details, office location, and a message form for direct inquiries.
-
-## Project Structure
+## Project structure
 
 ```text
 Wanderlux/
-├── index.html
-├── pages/
-│   ├── about.html
-│   ├── appointment.html
-│   ├── contact.html
-│   └── destinations.html
-├── assets/
-│   └── logo.svg
+├── index.html                 Home
+├── pages/                     Destinations, appointment, about, contact
 ├── css/
-│   ├── base.css
-│   ├── components.css
-│   ├── home.css
-│   ├── about.css
-│   ├── appointment.css
-│   ├── contact.css
-│   └── destinations.css
-└── js/
-    ├── main.js
-    ├── calculator.js
-    ├── destinations.js
-    └── forms.js
+│   ├── base.css               Tokens, reset, typography, layout primitives
+│   ├── components.css         Header, menu, footer, buttons, fields, accordion, drawer, page hero
+│   └── <page>.css             One stylesheet per page
+├── js/
+│   ├── main.js                Shared: motion system, header, mobile menu, drawers, clocks, newsletter
+│   ├── forms.js               Shared form validation
+│   ├── calculator.js          Trip cost calculator (home)
+│   ├── home.js                Hero slideshow, Atlas index, horizontal strip, carousel
+│   ├── destinations.js        Search, filters, sorting, itinerary drawer
+│   ├── appointment.js         Date limits and itinerary prefill
+│   └── contact.js             Live New York time and open/closed status
+├── vendor/                    GSAP, ScrollTrigger, SplitText, Lenis (copied from npm, no CDN)
+├── assets/logo.svg
+├── tests/                     Playwright tests and a screenshot helper
+└── docs/                      Design system, design brief, implementation plan
 ```
 
-## JavaScript Behavior
+## Run it locally
 
-- `js/main.js`
-  - Mobile menu toggle
-  - Section reveal animations
-  - Loader fade-out
-  - Button ripple effect
+It is a static site, so any static server works:
 
-- `js/calculator.js`
-  - Trip budget estimation
-  - Destination, style, season, flights, and insurance pricing logic
-
-- `js/destinations.js`
-  - Destination search
-  - Theme filtering
-  - Price sorting
-  - Itinerary add/remove/clear actions
-  - `localStorage` persistence
-
-- `js/forms.js`
-  - Shared validation for appointment and contact forms
-  - Inline field-level error messages
-  - Success and feedback states after submission
-
-## Screenshots
-
-Add screenshots to a folder such as `assets/screenshots/` and reference them below.
-
-### Suggested screenshot set
-
-- `assets/screenshots/homepage.png`
-- `assets/screenshots/destinations.png`
-- `assets/screenshots/appointment.png`
-- `assets/screenshots/about.png`
-- `assets/screenshots/contact.png`
-
-### Example markdown
-
-```md
-![WanderLux homepage](assets/screenshots/homepage.png)
-![WanderLux destinations page](assets/screenshots/destinations.png)
-![WanderLux appointment page](assets/screenshots/appointment.png)
-![WanderLux about page](assets/screenshots/about.png)
-![WanderLux contact page](assets/screenshots/contact.png)
+```bash
+python3 -m http.server 8080
 ```
 
-## Setup
+Then open http://localhost:8080.
 
-This is a static site, so no build step is required.
+## Tests
 
-1. Clone the repository.
-2. Open `index.html` directly in a browser, or serve the folder with a local static server.
+The tests use [Playwright](https://playwright.dev) and start their own server.
 
-### Optional local server
+```bash
+node tests/run.js
+```
 
-If you want cleaner navigation and asset loading during development, run a simple local server from the project root.
+`node tests/run.js home destinations` runs only those files. They cover the calculator's pricing
+model and validation, the hero planner, search/filter/sort, the itinerary (including old or broken
+saved data and HTML in names), both forms, keyboard use of the menu, drawer, accordion and carousel,
+no sideways scrolling at 360px, and that content is visible without JavaScript or animation.
 
-## Notes
+To take a screenshot of any page:
 
-- The site loads external images from Unsplash and Google Maps.
-- Fonts are loaded from Google Fonts.
-- The itinerary is stored in the browser using `localStorage`.
+```bash
+node tests/shoot.js /index.html home.png --full
+```
 
-## License
+## Credits
 
-Add a license here if you plan to publish the project publicly.
+Concept, design and code by [Krish Shah](https://kreesh.me). WanderLux is not a real agency: the
+team, reviews and prices are made up for this project. Photography from
+[Unsplash](https://unsplash.com). GSAP is used under its standard no-charge license; Lenis is MIT
+licensed.
