@@ -57,38 +57,147 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <!-- Contact details + message form -->
-    <section class="section">
-      <div class="container">
-        <div class="contact-layout" data-reveal>
-          <article class="contact-info glass-panel">
-            <p class="eyebrow">Contact Us</p>
-            <h1>Let's Plan Something Extraordinary</h1>
-            <p>Email: hello@wanderlux.com</p>
-            <p>Phone: +1 (555) 240-9183</p>
-            <p>Office: 42 Skyline Avenue, New York, NY</p>
-            <iframe title="WanderLux office location" src="https://maps.google.com/maps?q=Times%20Square%20New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
-          </article>
-          <form id="contact-form" class="floating-form glass-panel" novalidate>
-            <div class="floating-field">
-              <input id="contact-name" name="name" type="text" placeholder=" " required>
-              <label for="contact-name">Your Name</label>
-              <small class="error-message"></small>
+    <!-- Intro: the fastest ways to reach a planner, plus today's hours -->
+    <section class="page-intro contact-intro" aria-labelledby="contact-title">
+      <div class="container contact-intro__grid">
+        <h1 class="contact-intro__title" id="contact-title" data-split="hero">Talk to a planner</h1>
+        <p class="lead contact-intro__lead">Email, call or come to the office in New York. We reply to every message within one working day, and the reply comes from a planner who knows the place you're asking about.</p>
+
+        <dl class="contact-methods">
+          <div class="contact-method">
+            <dt class="contact-method__label">Email</dt>
+            <dd class="contact-method__value"><a href="mailto:hello@wanderlux.com">hello@wanderlux.com</a></dd>
+            <dd class="contact-method__note">Best for trip ideas, documents and anything with dates.</dd>
+          </div>
+          <div class="contact-method">
+            <dt class="contact-method__label">Phone</dt>
+            <dd class="contact-method__value"><a href="tel:+15552409183">+1 (555) 240-9183</a></dd>
+            <dd class="contact-method__note">Fastest when you're traveling in the next three days.</dd>
+          </div>
+          <div class="contact-method">
+            <dt class="contact-method__label">Office</dt>
+            <dd class="contact-method__value">
+              <address>42 Skyline Avenue<br>
+                New York, NY 10036</address>
+            </dd>
+            <dd class="contact-method__note"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Times+Square%2C+New+York%2C+NY+10036">Open in Google Maps</a></dd>
+          </div>
+        </dl>
+
+        <!-- Each row carries machine-readable hours (data-days: 0 = Sunday) that
+             js/contact.js reads to say whether we're open right now. -->
+        <div class="contact-hours-panel">
+          <h2 class="h4 contact-hours-panel__title">Office hours</h2>
+          <p class="contact-now" id="contact-now" hidden>
+            <span class="contact-now__dot" aria-hidden="true"></span>
+            <span><strong id="contact-status">Closed now</strong>. It's <time data-tz="America/New_York">--:--</time> in New York<span id="contact-next"></span>.</span>
+          </p>
+          <dl class="contact-hours">
+            <div data-days="1 2 3 4 5" data-open="9:00" data-close="20:00"><dt>Mon to Fri</dt><dd>9:00 to 20:00</dd></div>
+            <div data-days="6" data-open="10:00" data-close="18:00"><dt>Saturday</dt><dd>10:00 to 18:00</dd></div>
+            <div data-days="0" data-open="11:00" data-close="16:00"><dt>Sunday</dt><dd>11:00 to 16:00</dd></div>
+          </dl>
+          <p class="contact-hours-panel__zone">All times are Eastern Time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Message form, validated by js/forms.js -->
+    <section class="section section--mist contact-write" aria-labelledby="write-title">
+      <div class="container contact-write__grid">
+        <div class="contact-write__main">
+          <h2 id="write-title" data-split>Send a message</h2>
+          <p class="contact-write__intro">Tell us where you'd like to go, roughly when, and who's coming. The more we know, the more useful our first reply.</p>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required
+                     aria-describedby="contact-name-error" data-msg-required="Enter your name so we know who we're writing to.">
+              <p class="field-error" id="contact-name-error"></p>
             </div>
-            <div class="floating-field">
-              <input id="contact-email" name="email" type="email" placeholder=" " required>
-              <label for="contact-email">Your Email</label>
-              <small class="error-message"></small>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required
+                     aria-describedby="contact-email-error" data-msg-required="Enter your email address so we can reply.">
+              <p class="field-error" id="contact-email-error"></p>
             </div>
-            <div class="floating-field full">
-              <textarea id="contact-message" name="message" rows="6" placeholder=" " required></textarea>
-              <label for="contact-message">How can we help?</label>
-              <small class="error-message"></small>
+            <div class="field contact-form__wide">
+              <label for="contact-topic">What is it about?</label>
+              <!-- data-hint is shown above the message box when this topic is chosen. -->
+              <select id="contact-topic" name="topic" aria-describedby="contact-topic-error">
+                <option value="new-trip" data-hint="Where and when would you like to go, and who's coming? A rough budget helps too.">Planning a new trip</option>
+                <option value="booked" data-hint="Add your booking reference and travel dates so we can find your trip straight away.">A trip I've booked</option>
+                <option value="press" data-hint="Tell us about your publication or company, what you have in mind and any deadline.">Press or partnerships</option>
+                <option value="other" data-hint="Tell us what you need and we'll pass it to the right person.">Something else</option>
+              </select>
+              <p class="field-error" id="contact-topic-error"></p>
             </div>
-            <button type="submit" class="btn btn-ripple">Send Message</button>
-            <p id="contact-feedback" class="form-feedback" aria-live="polite"></p>
+            <div class="field contact-form__wide">
+              <label for="contact-message">Message</label>
+              <p class="contact-form__hint" id="contact-message-hint">Where and when would you like to go, and who's coming? A rough budget helps too.</p>
+              <textarea id="contact-message" name="message" rows="6" required
+                        aria-describedby="contact-message-hint contact-message-error"
+                        data-msg-required="Write a short message so a planner knows how to help."></textarea>
+              <p class="field-error" id="contact-message-error"></p>
+            </div>
+            <div class="contact-form__actions">
+              <button class="btn btn--primary" type="submit">Send message</button>
+              <p class="contact-form__privacy">We only use your email to reply to you.</p>
+            </div>
+            <p id="contact-feedback" class="form-feedback contact-form__feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
+
+        <figure class="contact-write__figure">
+          <div class="media contact-write__media" data-reveal="clip">
+            <!-- Beside the form the frame is tall and narrow, so wide screens get a
+                 portrait crop centred on the notebook (fp-x); phones get the full
+                 landscape photo. Each file is then about as wide as it is shown. -->
+            <picture>
+              <source media="(min-width: 1024px)"
+                      srcset="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&h=900&crop=focalpoint&fp-x=0.32&fp-y=0.5&q=80 600w,
+                              https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&h=1350&crop=focalpoint&fp-x=0.32&fp-y=0.5&q=80 900w,
+                              https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&h=1800&crop=focalpoint&fp-x=0.32&fp-y=0.5&q=80 1200w,
+                              https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=2400&crop=focalpoint&fp-x=0.32&fp-y=0.5&q=80 1600w"
+                      sizes="(min-width: 1440px) 45vw, 70vw"
+                      width="1200" height="1800">
+              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80"
+                   srcset="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80 600w,
+                           https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80 900w,
+                           https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80 1200w,
+                           https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80 1600w"
+                   sizes="100vw"
+                   alt="A road map spread on a table with a Field Notes notebook, a pencil, a camera and an orange backpack"
+                   width="1200" height="948" loading="lazy" data-parallax="0.5">
+            </picture>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Office address and map. The text address stays readable if the map can't load. -->
+    <section class="section contact-visit" id="visit" aria-labelledby="visit-title">
+      <div class="container contact-visit__grid">
+        <div class="contact-visit__text">
+          <h2 id="visit-title" data-split>Visit the office</h2>
+          <address class="contact-visit__address">42 Skyline Avenue<br>
+            New York, NY 10036</address>
+          <p class="contact-visit__body">We're in Midtown, a few minutes' walk from Times Square. Planners meet travelers here by appointment, so <a class="link" href="appointment.html">book a consultation</a> first and yours will have the maps and notes ready.</p>
+          <dl class="contact-visit__facts">
+            <div><dt>Nearest subway</dt><dd>Times Sq&ndash;42 St</dd></div>
+            <div><dt>Visits</dt><dd>By appointment, during office hours</dd></div>
+          </dl>
+        </div>
+
+        <figure class="contact-map">
+          <div class="contact-map__frame">
+            <iframe title="Map of Midtown Manhattan around Times Square, where the WanderLux office is"
+                    src="https://maps.google.com/maps?q=Times%20Square%2C%20New%20York&amp;z=15&amp;output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <figcaption class="caption"><span>Times Square, Midtown Manhattan</span><span class="coords">40.76°N 73.99°W</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -159,5 +268,6 @@
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/forms.js" defer></script>
+  <script src="../js/contact.js" defer></script>
 </body>
 </html>

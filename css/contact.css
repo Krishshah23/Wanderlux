@@ -1,31 +1,326 @@
-/* Contact page two-column composition */
-.contact-layout {
+/* ==========================================================================
+   Contact page. Three blocks: the intro (ways to reach us and today's
+   hours), the message form beside a large photo, and the office with its map.
+   Shared tokens and components come from base.css and components.css.
+   ========================================================================== */
+
+/* The 12-column grid every block on this page sits on. */
+.contact-intro__grid,
+.contact-write__grid,
+.contact-visit__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
 }
 
-.contact-info {
-  padding: 1.4rem;
+/* ---------- Intro ---------- */
+.contact-intro__grid { row-gap: var(--space-l); }
+.contact-intro__title { grid-column: 1 / span 8; }
+.contact-intro__lead { grid-column: 1 / span 6; }
+
+/* Email, phone and office as a ruled three-column list, like a masthead. */
+.contact-methods {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  margin-top: var(--space-l);
+  border-top: 1px solid var(--line-strong);
 }
 
-.contact-info h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+.contact-method {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: var(--space-m);
 }
 
-.contact-info iframe {
+.contact-method__label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.contact-method__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.05rem + 1vw, 2rem);
+  font-weight: 500; /* Bodoni's hairlines (the "+" in the phone number) need a little weight at this size */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.contact-method__note {
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+
+/* Links keep their text size but get an invisible hit area at least 44px tall. */
+.contact-method a { position: relative; }
+.contact-method a::after {
+  content: "";
+  position: absolute;
+  inset: -0.875rem 0;
+}
+
+.contact-method__value a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out);
+}
+.contact-method__value a:hover { background-size: 100% 1px; }
+
+/* Office hours: a small timetable with a live line on top. */
+.contact-hours-panel {
+  grid-column: 9 / span 4;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+.contact-hours-panel__title { margin-bottom: var(--space-s); }
+
+.contact-now {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: var(--space-s);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.contact-now__dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1.5px solid var(--slate);
+  border-radius: 50%;
+  transform: translateY(-0.05em);
+}
+.contact-now.is-open .contact-now__dot { background: var(--success); border-color: var(--success); }
+
+.contact-hours > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.contact-hours > div:last-child { border-bottom: 1px solid var(--line); }
+.contact-hours dt { color: var(--slate); }
+.contact-hours dd { margin: 0; }
+
+/* Today's row: darker text and a short sun-coloured rule (decoration, not text). */
+.contact-hours .is-today dt { color: var(--abyss); font-weight: 600; }
+.contact-hours .is-today dd { font-weight: 600; }
+.contact-hours .is-today::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--marigold);
+}
+
+.contact-hours-panel__zone {
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+/* ---------- Message form beside a photo ---------- */
+.contact-write {
+  /* The photo bleeds to the right edge of the window; clip stops sideways scrolling. */
+  overflow-x: clip;
+  --bleed: max(var(--gutter), (100vw - var(--max)) / 2);
+}
+
+.contact-write__grid { row-gap: var(--space-xl); align-items: start; }
+.contact-write__main { grid-column: 1 / span 6; }
+
+.contact-write__intro {
+  max-width: 44ch;
+  margin-top: var(--space-m);
+  color: var(--slate);
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) clamp(1rem, 2vw, 2rem);
+  margin-top: var(--space-l);
+}
+
+/* The success line repeats the visitor's email, which can be one long
+   unbreakable word; let it wrap instead of widening the form. */
+.contact-form__feedback { overflow-wrap: anywhere; }
+
+.contact-form__wide,
+.contact-form__actions,
+.contact-form__feedback { grid-column: 1 / -1; }
+
+.contact-form__hint {
+  font-size: var(--step--1);
+  color: var(--slate);
+  max-width: 60ch;
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-xs);
+}
+
+.contact-form__privacy {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+/* On wide screens the photo stretches to the height of the form beside it. */
+.contact-write__figure {
+  grid-column: 8 / -1;
+  align-self: stretch;
+  margin-right: calc(-1 * var(--bleed));
+}
+
+.contact-write__media { height: 100%; min-height: 32rem; }
+.contact-write__media picture { display: block; height: 100%; }
+
+/* ---------- Visit the office ---------- */
+
+.contact-visit__grid { row-gap: var(--space-xl); align-items: start; }
+.contact-visit__text { grid-column: 1 / span 4; }
+
+.contact-visit__address {
+  margin-top: var(--space-l);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+
+.contact-visit__body {
+  max-width: 40ch;
+  margin-top: var(--space-m);
+  color: var(--slate);
+}
+.contact-visit__body .link { color: var(--abyss); }
+
+.contact-visit__facts {
+  margin-top: var(--space-l);
+  border-top: 1px solid var(--line);
+}
+
+.contact-visit__facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--space-s);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.contact-visit__facts dt { color: var(--slate); }
+
+/* The map sits in a framed plate. Under the iframe, faint lines sketch
+   Midtown's street grid (avenues run 29 degrees east of north), so if the map
+   can't load (offline, blocked) the frame still reads as a map with a caption.
+   A loaded map is opaque and covers the sketch; a Mist layer on top, set to
+   multiply, then tints Google's grey map (or the empty white plate) into the
+   palette. Blending the iframe itself would let the sketch show through. */
+.contact-map { grid-column: 6 / -1; }
+
+.contact-map__frame {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: #fff; /* white times the Mist tint above = Mist */
+  background-image:
+    repeating-linear-gradient(119deg, transparent 0 64px, rgba(14, 35, 38, 0.09) 64px 65px),
+    repeating-linear-gradient(29deg, transparent 0 17px, rgba(14, 35, 38, 0.045) 17px 18px);
+}
+
+.contact-map__frame iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 280px;
+  height: 100%;
   border: 0;
-  border-radius: 14px;
-  margin-top: 0.9rem;
+  filter: grayscale(1) contrast(1.05);
 }
 
-@media (min-width: 960px) {
-  .contact-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    align-items: start;
+.contact-map__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mist);
+  mix-blend-mode: multiply;
+  pointer-events: none; /* clicks and drags still reach the map */
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .contact-visit__text { grid-column: 1 / span 5; }
+  .contact-map { grid-column: 7 / -1; }
+}
+
+@media (max-width: 1023px) {
+  .contact-intro__title,
+  .contact-intro__lead,
+  .contact-hours-panel,
+  .contact-write__main,
+  .contact-write__figure,
+  .contact-visit__text,
+  .contact-map { grid-column: 1 / -1; }
+
+  .contact-hours-panel { grid-row: auto; max-width: 30rem; }
+
+  /* Methods become rows: label on the left, details on the right. */
+  .contact-methods { grid-template-columns: 1fr; margin-top: 0; }
+  .contact-method {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    column-gap: clamp(1rem, 2vw, 2rem);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-method__label { grid-row: 1 / span 2; padding-top: 0.45rem; }
+
+  /* The photo runs edge to edge under the form and closes the section. */
+  .contact-write { padding-bottom: 0; }
+  .contact-write__figure { margin-inline: calc(-1 * var(--gutter)); }
+  .contact-write__media { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+
+  .contact-map__frame { aspect-ratio: 4 / 3; }
+}
+
+/* Between phone and desktop the hours read as a fourth row of the list above:
+   title in the label column, status and timetable in the details column. */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .contact-hours-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    column-gap: clamp(1rem, 2vw, 2rem);
+    max-width: none;
+    margin-top: calc(-1 * var(--space-l)); /* sit like the rows above, not a new block */
+    padding-top: var(--space-m);
+  }
+  .contact-hours-panel > * { grid-column: 2; }
+  .contact-hours-panel__title {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    padding-top: 0.2rem;
+    font-size: var(--step--1);
+    color: var(--slate);
   }
 }
 
+@media (max-width: 600px) {
+  .contact-method { grid-template-columns: 1fr; row-gap: 0.4rem; }
+  .contact-method__label { grid-row: auto; padding-top: 0; }
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-form__actions .btn { width: 100%; }
+}
