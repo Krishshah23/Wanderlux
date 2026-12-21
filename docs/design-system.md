@@ -308,7 +308,7 @@ jetty by a fjord.
 Page CSS only styles that page's own classes; prefix them with the page name (`.home-…`, `.dest-…`)
 or a clear block name, and never restyle shared components globally.
 
-Tests: `node tests/run.js` runs everything; `node tests/run.js home site` runs chosen files. Each
+Tests: `node tests/run.js` runs everything; `node tests/run.js home site` runs chosen files; `SITE_PAGES=/pages/about.html node tests/run.js site` limits the site-wide checks to one page. Each
 `tests/<name>.test.js` exports `async ({ step, open, assert, browser, base }) => {}`; `open(path,
 { viewport, reducedMotion, javaScriptEnabled })` returns `{ page, context, errors, failed }` (console
 errors and failed local requests). Close contexts when done.

@@ -1,11 +1,14 @@
 // Site-wide checks that every page must pass: loading, overflow, motion fallbacks, header and footer.
-const PAGES = [
+const ALL_PAGES = [
   "/index.html",
   "/pages/destinations.html",
   "/pages/appointment.html",
   "/pages/about.html",
   "/pages/contact.html",
 ];
+// SITE_PAGES=/pages/about.html node tests/run.js site  -> check only some pages.
+const ONLY = (process.env.SITE_PAGES || "").split(",").map((s) => s.trim()).filter(Boolean);
+const PAGES = ONLY.length ? ALL_PAGES.filter((p) => ONLY.includes(p)) : ALL_PAGES;
 
 // Returns selectors of animated elements (or their children) that are still invisible.
 async function hiddenAnimated(page) {
