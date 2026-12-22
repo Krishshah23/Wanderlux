@@ -213,3 +213,6 @@
       rgba(14, 35, 38, 0) 100%);
   }
 }
+
+/* Without JavaScript this line takes the form's place. */
+.appt-nojs { margin-top: var(--space-l); max-width: 44ch; }

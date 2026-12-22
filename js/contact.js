@@ -104,6 +104,9 @@
     topic.addEventListener("change", showHint);
     // "reset" fires before the fields change back, so wait one tick.
     form.addEventListener("reset", () => window.setTimeout(showHint, 0));
+    // Going Back can restore the chosen topic after this script has run,
+    // without a change event, so match the hint to it again.
+    window.addEventListener("pageshow", showHint);
   }
 
   if (form && feedback) {
@@ -111,7 +114,38 @@
     // textContent (not innerHTML) keeps whatever was typed as plain text.
     form.addEventListener("wl:submitted", (event) => {
       const email = event.detail && event.detail.email;
-      if (email) feedback.textContent = `Message sent. We'll reply to ${email} within one working day.`;
+      if (email) feedback.textContent = `Message sent. We’ll reply to ${email} within one working day.`;
     });
+  }
+
+  // ---------- Map ----------
+  // The embed sits far below the fold and an early iframe holds up the load
+  // event, so build it from the <noscript> markup only when the map is near.
+  const mapFrame = document.querySelector(".contact-map__frame");
+  const mapSource = mapFrame && mapFrame.querySelector("noscript");
+  if (mapFrame && mapSource) {
+    const buildMap = () => {
+      if (mapFrame.querySelector("iframe")) return;
+      const markup = new DOMParser().parseFromString(mapSource.textContent, "text/html");
+      const original = markup.querySelector("iframe");
+      if (!original) return;
+      const iframe = document.createElement("iframe");
+      ["title", "src", "loading", "referrerpolicy"].forEach((name) => {
+        const value = original.getAttribute(name);
+        if (value !== null) iframe.setAttribute(name, value);
+      });
+      mapFrame.append(iframe);
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          buildMap();
+        }
+      }, { rootMargin: "300px 0px" });
+      observer.observe(mapFrame);
+    } else {
+      buildMap();
+    }
   }
 })();

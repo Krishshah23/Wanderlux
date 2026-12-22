@@ -39,9 +39,8 @@ module.exports = async ({ step, open, assert, browser, base }) => {
       overlay: document.querySelector(".site-header").classList.contains("site-header--overlay"),
       mail: [...document.querySelectorAll('main a[href^="mailto:"]')].map((a) => a.getAttribute("href")),
       tel: [...document.querySelectorAll('main a[href^="tel:"]')].map((a) => a.getAttribute("href")),
-      maps: [...document.querySelectorAll("main a")]
-        .filter((a) => a.textContent.trim() === "Open in Google Maps")
-        .map((a) => a.href),
+      maps: [...document.querySelectorAll('main a[href*="google.com/maps"]')]
+        .map((a) => ({ text: a.textContent.trim(), href: a.href })),
       address: (document.querySelector("main address") || {}).textContent || "",
       scripts: [...document.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")),
     }));
@@ -51,8 +50,10 @@ module.exports = async ({ step, open, assert, browser, base }) => {
     assert.equal(info.overlay, false, "header stays solid");
     assert.ok(info.mail.includes("mailto:hello@wanderlux.com"), `mailto link: ${info.mail}`);
     assert.ok(info.tel.includes("tel:+15552409183"), `tel link: ${info.tel}`);
-    assert.equal(info.maps.length, 1, "one 'Open in Google Maps' link");
-    assert.match(info.maps[0], /^https:\/\/www\.google\.com\/maps\//);
+    // The office street is fictional, so the link opens Times Square and must say so.
+    assert.deepEqual(info.maps.map((m) => m.text), ["Times Square on Google Maps"], "one Google Maps link, named for the place it opens");
+    assert.match(info.maps[0].href, /^https:\/\/www\.google\.com\/maps\//);
+    assert.match(new globalThis.URL(info.maps[0].href).searchParams.get("query") || "", /^Times Square,/, "the link opens Times Square");
     assert.match(info.address.replace(/\s+/g, " "), /42 Skyline Avenue New York, NY 10036/);
     const forms = info.scripts.indexOf("../js/forms.js");
     const contact = info.scripts.indexOf("../js/contact.js");
@@ -130,6 +131,31 @@ module.exports = async ({ step, open, assert, browser, base }) => {
     await context.close();
   });
 
+  await step("contact: without JavaScript the form's place shows phone and email, set apart, and the map still loads", async () => {
+    for (const width of [390, 1440]) {
+      const { page, context } = await open(URL, { javaScriptEnabled: false, viewport: { width, height: 900 } });
+      const info = await page.evaluate(() => {
+        const line = document.querySelector(".contact-write .nojs-only");
+        const intro = document.querySelector(".contact-write__intro");
+        const frame = document.querySelector(".contact-map__frame iframe");
+        return {
+          lineShown: !!line && line.getBoundingClientRect().height > 0,
+          formShown: document.getElementById("contact-form").getBoundingClientRect().height > 0,
+          gap: line ? Math.round(line.getBoundingClientRect().top - intro.getBoundingClientRect().bottom) : -1,
+          links: line ? [...line.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.classList.contains("link")]) : [],
+          map: frame && { src: frame.getAttribute("src"), title: frame.getAttribute("title") || "" },
+        };
+      });
+      assert.ok(info.lineShown && !info.formShown, `at ${width}px the line replaces the form`);
+      assert.ok(info.gap >= 24, `at ${width}px the line sits ${info.gap}px below the intro`);
+      assert.deepEqual(info.links, [["tel:+15552409183", true], ["mailto:hello@wanderlux.com", true]], "underlined phone and email links");
+      assert.ok(info.map, "map iframe without JS");
+      assert.match(info.map.src, /^https:\/\/maps\.google\.com\/maps\?.*output=embed/);
+      assert.ok(info.map.title.length > 10, "iframe title");
+      await context.close();
+    }
+  });
+
   await step("contact: empty submit flags name, email and message", async () => {
     const { page, context } = await open(URL);
     await page.click('#contact-form button[type="submit"]');
@@ -205,27 +231,93 @@ module.exports = async ({ step, open, assert, browser, base }) => {
     await context.close();
   });
 
-  await step("contact: map embed and photo are accessible and the photo loads", async () => {
+  await step("contact: the default hint is the first topic's hint", async () => {
     const { page, context } = await open(URL);
-    const map = await page.evaluate(() => {
-      const frame = document.querySelector("main iframe");
-      const block = frame && frame.closest(".contact-map");
-      const visit = frame && frame.closest("section");
-      return frame && {
-        title: frame.getAttribute("title") || "",
-        loading: frame.getAttribute("loading"),
-        src: frame.getAttribute("src"),
-        caption: block ? block.textContent.replace(/\s+/g, " ").trim() : "",
-        address: visit && visit.querySelector("address") ? visit.querySelector("address").textContent.replace(/\s+/g, " ").trim() : "",
+    const hints = await page.evaluate(() => ({
+      shown: document.getElementById("contact-message-hint").textContent.trim(),
+      first: document.querySelector("#contact-topic option").dataset.hint,
+    }));
+    assert.equal(hints.shown, hints.first);
+    await context.close();
+  });
+
+  // Without the back/forward cache, the browser puts the chosen topic back
+  // after page scripts have run; the hint must follow it.
+  await step("contact: after going Back the hint matches the restored topic", async () => {
+    const { page, context } = await open(URL);
+    await page.selectOption("#contact-topic", "booked");
+    await page.goto(base + "/pages/about.html", { waitUntil: "load" });
+    await page.goBack({ waitUntil: "load" });
+    await page.waitForTimeout(100);
+    const state = await page.evaluate(() => {
+      const topic = document.getElementById("contact-topic");
+      return {
+        topic: topic.value,
+        hint: document.getElementById("contact-message-hint").textContent.trim(),
+        expected: topic.options[topic.selectedIndex].dataset.hint,
       };
     });
-    assert.ok(map, "map iframe in main");
-    assert.ok(map.title.length > 10, "iframe title");
-    assert.equal(map.loading, "lazy");
-    assert.match(map.src, /^https:\/\/maps\.google\.com\/maps\?.*output=embed/);
-    assert.match(map.caption, /Times Square/);
-    assert.match(map.address, /42 Skyline Avenue/, "text address next to the map");
+    assert.equal(state.topic, "booked", "the browser restored the topic");
+    assert.equal(state.hint, state.expected);
+    await context.close();
+  });
 
+  // The embed is far below the fold, and an iframe that starts loading early
+  // holds up the page's load event, so it is only built when the visitor nears it.
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await step(`contact: at ${viewport.width}px the map loads only when scrolled near, without moving the layout`, async () => {
+      const context = await browser.newContext({ viewport });
+      const mapRequests = [];
+      // Stand in for Google Maps (blocked in tests) and count what is asked of it.
+      await context.route("https://maps.google.com/**", (route) => {
+        mapRequests.push(route.request().url());
+        return route.fulfill({ contentType: "text/html", body: '<body style="margin:0;background:#fff"></body>' });
+      });
+      const page = await context.newPage();
+      await page.goto(base + URL, { waitUntil: "load" });
+      await page.waitForTimeout(800);
+      const layout = () => page.evaluate(() => ({
+        frame: document.querySelector(".contact-map__frame").getBoundingClientRect().height,
+        page: document.documentElement.scrollHeight,
+        iframes: document.querySelectorAll("main iframe").length,
+      }));
+      const before = await layout();
+      assert.equal(mapRequests.length, 0, `no map request on first view: ${mapRequests}`);
+      assert.equal(before.iframes, 0, "no iframe before the map is near");
+      assert.ok(before.frame > 150, `the frame keeps its size while empty (${before.frame}px)`);
+
+      await page.locator(".contact-map__frame").scrollIntoViewIfNeeded();
+      await page.waitForSelector("main .contact-map__frame iframe", { state: "attached", timeout: 5000 });
+      await page.frameLocator(".contact-map__frame iframe").locator("body").waitFor({ state: "attached" });
+      const map = await page.evaluate(() => {
+        const frame = document.querySelector("main iframe");
+        const block = frame.closest(".contact-map");
+        const visit = frame.closest("section");
+        return {
+          count: document.querySelectorAll("main iframe").length,
+          title: frame.getAttribute("title") || "",
+          loading: frame.getAttribute("loading"),
+          src: frame.getAttribute("src"),
+          caption: block ? block.textContent.replace(/\s+/g, " ").trim() : "",
+          address: visit && visit.querySelector("address") ? visit.querySelector("address").textContent.replace(/\s+/g, " ").trim() : "",
+        };
+      });
+      assert.equal(map.count, 1, "exactly one map iframe");
+      assert.ok(map.title.length > 10, "iframe title");
+      assert.equal(map.loading, "lazy");
+      assert.equal(map.src, "https://maps.google.com/maps?q=Times%20Square%2C%20New%20York&z=15&output=embed");
+      assert.deepEqual(mapRequests, [map.src], "the embed was requested once, after scrolling");
+      assert.match(map.caption, /Times Square/);
+      assert.match(map.address, /42 Skyline Avenue/, "text address next to the map");
+      const after = await layout();
+      assert.equal(after.frame, before.frame, "the frame does not change size when the map arrives");
+      assert.equal(after.page, before.page, "the page does not change height when the map arrives");
+      await context.close();
+    });
+  }
+
+  await step("contact: the photo beside the form is accessible and loads", async () => {
+    const { page, context } = await open(URL);
     const images = await page.evaluate(() => [...document.querySelectorAll("main img")].map((img) => ({
       src: img.getAttribute("src"),
       alt: img.getAttribute("alt"),
@@ -233,14 +325,20 @@ module.exports = async ({ step, open, assert, browser, base }) => {
       height: img.getAttribute("height"),
       loading: img.getAttribute("loading"),
       srcset: img.getAttribute("srcset"),
+      sources: [...(img.closest("picture") || img).querySelectorAll("source")].map((s) => s.getAttribute("srcset")),
     })));
     assert.ok(images.length >= 1, "a large photo");
+    // The airport lounge: the map-and-notebook still life is already on Home and About.
+    const LOUNGE = /images\.unsplash\.com\/photo-1530521954074-e64f6810b32d\?/;
     for (const img of images) {
       assert.ok(img.alt && img.alt.length > 20, `alt text for ${img.src}`);
       assert.ok(img.width && img.height, `width/height for ${img.src}`);
       assert.equal(img.loading, "lazy", `lazy below the fold: ${img.src}`);
       assert.ok(img.srcset, `srcset for ${img.src}`);
-      assert.match(img.src, /images\.unsplash\.com\/photo-(1488646953014-85cb44e25828|1530521954074-e64f6810b32d)/);
+      assert.match(img.src, LOUNGE);
+      for (const set of [img.srcset, ...img.sources]) {
+        for (const candidate of set.split(",")) assert.match(candidate.trim(), LOUNGE);
+      }
     }
     await page.locator("main img").first().scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll("main img")].every((img) => img.complete && img.naturalWidth > 0), null, { timeout: 15000 });

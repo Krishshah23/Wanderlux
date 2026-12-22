@@ -234,6 +234,26 @@ module.exports = async ({ step, open, assert }) => {
     await context.close();
   });
 
+  await step("appointment: without JavaScript the form's place shows phone and email, set apart from the lead", async () => {
+    for (const width of [390, 1440]) {
+      const { page, context } = await open(PAGE, { javaScriptEnabled: false, viewport: { width, height: 900 } });
+      const info = await page.evaluate(() => {
+        const line = document.querySelector(".appt-main .nojs-only");
+        const lead = document.querySelector(".appt-lead");
+        return {
+          lineShown: !!line && line.getBoundingClientRect().height > 0,
+          formShown: document.getElementById("appointment-form").getBoundingClientRect().height > 0,
+          gap: line ? Math.round(line.getBoundingClientRect().top - lead.getBoundingClientRect().bottom) : -1,
+          links: line ? [...line.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.classList.contains("link")]) : [],
+        };
+      });
+      assert.ok(info.lineShown && !info.formShown, `at ${width}px the line replaces the form`);
+      assert.ok(info.gap >= 24, `at ${width}px the line sits ${info.gap}px below the lead`);
+      assert.deepEqual(info.links, [["tel:+15552409183", true], ["mailto:hello@wanderlux.com", true]], "underlined phone and email links");
+      await context.close();
+    }
+  });
+
   await step("appointment: desktop is a split screen with a sticky side; phones put the form first", async () => {
     const desktop = await open(PAGE, { viewport: { width: 1440, height: 900 } });
     const wide = await desktop.page.evaluate(() => {

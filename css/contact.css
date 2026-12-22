@@ -324,3 +324,6 @@
   .contact-form { grid-template-columns: minmax(0, 1fr); }
   .contact-form__actions .btn { width: 100%; }
 }
+
+/* Without JavaScript this line takes the form's place. */
+.contact-write__nojs { margin-top: var(--space-l); max-width: 44ch; }
