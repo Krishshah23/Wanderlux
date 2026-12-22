@@ -247,7 +247,10 @@ planning fee 8% of the styled stay.
 
 URL: `https://images.unsplash.com/photo-<ID>?auto=format&fit=crop&w=<W>&q=80`
 Widths: full-bleed hero `w=2400`, large `w=1600`, cards `w=900`, thumbnails `w=480`; portraits
-`&w=240&h=240&crop=faces`. Give every `img` `width`/`height` (or an aspect-ratio frame), real `alt`
+`&w=240&h=240&crop=faces`. Exceptions on Home: the Ways cards request their 4:5 crop
+(`w=480&h=600`, `720/900`, `1080/1350` in `srcset`) because the frame throws away half of a 3:2
+photo, and Atlas rows after the first ship 320–640w files and receive their large sizes from
+`js/home.js` the first time the row is shown. Give every `img` `width`/`height` (or an aspect-ratio frame), real `alt`
 text describing the scene (decorative duplicates get `alt=""`), and `loading="lazy"` unless it is in
 the first viewport. Never use an image for a place it doesn't show.
 

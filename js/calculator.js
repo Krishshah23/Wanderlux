@@ -6,6 +6,8 @@
 //   insurance = travelers x days x $12 (optional)
 //   fee       = styled x 8%
 //   total     = styled + flights + insurance + fee
+// Each part is rounded to the dollar first and the total is the sum of the
+// rounded parts, so the lines shown always add up to the total.
 // window.WLCalculator lets the hero planner and the sample week fill the form.
 (function () {
   "use strict";
@@ -40,6 +42,10 @@
 
   let submitted = false;   // show errors live only after the first submit
   let shownTotal = 0;      // for the count-up between estimates
+  // What the result box shows now. Selects and checkboxes fire both input and
+  // change, so skipping a repeat keeps the live region from announcing twice.
+  // Starts as the prompt that is already in the markup.
+  let shownKey = `prompt:${result.textContent.trim()}`;
 
   // Reads and checks the form. Returns { values } or { missing, errors }.
   function read() {
@@ -77,10 +83,10 @@
 
   function price(v) {
     const stay = DAILY_RATE[v.destination] * v.travelers * v.days;
-    const styled = stay * STYLE[v.style] * SEASON[v.season];
+    const styled = Math.round(stay * STYLE[v.style] * SEASON[v.season]);
     const flights = v.flights ? v.travelers * FLIGHT_PER_TRAVELER : 0;
     const insurance = v.insurance ? v.travelers * v.days * INSURANCE_PER_DAY : 0;
-    const fee = styled * FEE_RATE;
+    const fee = Math.round(styled * FEE_RATE);
     return { styled, flights, insurance, fee, total: styled + flights + insurance + fee };
   }
 
@@ -101,7 +107,10 @@
     invalid.forEach((f) => f.setAttribute("aria-invalid", "true"));
   }
 
-  function showMessage(text, isError) {
+  function showMessage(text, isError, force) {
+    const key = `${isError ? "error" : "prompt"}:${text}`;
+    if (key === shownKey && !force) return;
+    shownKey = key;
     result.classList.toggle("is-error", isError);
     result.classList.remove("has-total");
     result.replaceChildren(el("p", "calc-result__prompt", text));
@@ -112,7 +121,10 @@
     return select.options[select.selectedIndex].text;
   }
 
-  function showTotal(v) {
+  function showTotal(v, force) {
+    const key = `total:${JSON.stringify(v)}`;
+    if (key === shownKey && !force) return;
+    shownKey = key;
     const p = price(v);
     const summary = [
       optionText(fields.destination),
@@ -130,7 +142,7 @@
     const lines = el("dl", "calc-result__lines");
     [
       ["Stay, style and season", money(p.styled)],
-      ["Return flights", v.flights ? money(p.flights) : "Not included"],
+      ["Round-trip flights", v.flights ? money(p.flights) : "Not included"],
       ["Travel insurance", v.insurance ? money(p.insurance) : "Not included"],
       ["Planning fee (8%)", money(p.fee)],
     ].forEach(([term, value]) => {
@@ -171,23 +183,25 @@
     });
   }
 
-  function update({ showErrors, focusFirst = false }) {
+  // force redraws an unchanged result, so an explicit Calculate or Estimate
+  // is still announced; input and change events never force.
+  function update({ showErrors, focusFirst = false, force = false }) {
     const r = read();
     if (r.values) {
       markInvalid([]);
-      showTotal(r.values);
+      showTotal(r.values, force);
       return true;
     }
     if (!showErrors) {
       markInvalid([]);
-      if (r.missing.length) showMessage(`Choose ${joinWords(r.missing.map((m) => m.label))} to see your estimate.`, false);
+      if (r.missing.length) showMessage(`Choose ${joinWords(r.missing.map((m) => m.label))} to see your estimate.`, false, force);
       return false;
     }
     const invalid = [...r.errors.map((e) => e.field), ...r.missing.map((m) => m.field)];
     markInvalid(invalid);
     const parts = r.errors.map((e) => e.message);
     if (r.missing.length) parts.push(`Choose ${joinWords(r.missing.map((m) => m.label))} to see your estimate.`);
-    showMessage(parts.join(" "), true);
+    showMessage(parts.join(" "), true, force);
     if (focusFirst && invalid[0]) invalid[0].focus({ preventScroll: true });
     return false;
   }
@@ -195,11 +209,15 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     submitted = true;
-    update({ showErrors: true, focusFirst: true });
+    update({ showErrors: true, focusFirst: true, force: true });
   });
 
   form.addEventListener("input", () => update({ showErrors: submitted }));
   form.addEventListener("change", () => update({ showErrors: submitted }));
+
+  // Back/forward and Firefox reloads restore the fields after this script has
+  // run and without firing input, so redraw the result from what came back.
+  window.addEventListener("pageshow", () => update({ showErrors: submitted }));
 
   // Used by the hero planner and the sample week. Only known keys are copied.
   window.WLCalculator = {
@@ -212,8 +230,14 @@
         if (values[name] !== undefined && values[name] !== "") fields[name].value = String(values[name]);
       });
       if (!fields.season.value) fields.season.value = "regular";
+      // "Any of the nine" in the hero leaves the destination empty. That is an
+      // open question, not a mistake, so ask for it without flagging an error.
+      const r = read();
+      const onlyNeedsPlace = !r.values && !r.errors.length
+        && r.missing.length === 1 && r.missing[0].field === fields.destination;
+      if (onlyNeedsPlace) return update({ showErrors: false, force: true });
       submitted = true;
-      return update({ showErrors: true });
+      return update({ showErrors: true, force: true });
     },
   };
 })();

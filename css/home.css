@@ -18,8 +18,10 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(14, 35, 38, 0.62) 0%, rgba(14, 35, 38, 0.08) 26%, rgba(14, 35, 38, 0.12) 50%, rgba(14, 35, 38, 0.82) 100%),
-    linear-gradient(90deg, rgba(14, 35, 38, 0.35) 0%, rgba(14, 35, 38, 0) 60%);
+    /* Measured on all four slides: the headline, lead and captions stay at
+       4.5:1 or more even where a slide is bright (the Maldives sky, Iceland's ice). */
+    linear-gradient(180deg, rgba(14, 35, 38, 0.62) 0%, rgba(14, 35, 38, 0.35) 26%, rgba(14, 35, 38, 0.42) 50%, rgba(14, 35, 38, 0.88) 100%),
+    linear-gradient(90deg, rgba(14, 35, 38, 0.72) 0%, rgba(14, 35, 38, 0.45) 45%, rgba(14, 35, 38, 0) 75%);
 }
 .home-hero__media { position: absolute; inset: 0; z-index: -2; }
 .home-hero__slide {
@@ -54,7 +56,7 @@
   margin: 0;
   font-size: clamp(3rem, 0.9rem + 6.6vw, 8.25rem);
 }
-.home-hero__lead { margin: var(--space-m) 0 0; color: rgba(244, 244, 240, 0.86); }
+.home-hero__lead { margin: var(--space-m) 0 0; color: var(--salt); }
 .home-hero__actions { margin-top: var(--space-l); }
 
 .home-hero__meta {
@@ -69,7 +71,7 @@
   column-gap: var(--space-s);
   row-gap: 0.15rem;
   margin: 0;
-  color: rgba(244, 244, 240, 0.86);
+  color: var(--salt); /* solid: the caption sits over the brightest part of some slides */
 }
 .home-hero__caption span:first-child { flex-basis: 100%; color: var(--salt); font-weight: 600; }
 .home-hero__controls { display: flex; align-items: center; gap: var(--space-s); }
@@ -147,7 +149,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(14, 35, 38, 0.94) 0%, rgba(14, 35, 38, 0.78) 48%, rgba(14, 35, 38, 0.5) 100%),
+    /* Deep enough on the right too, where the small price and time text sit. */
+    linear-gradient(90deg, rgba(14, 35, 38, 0.94) 0%, rgba(14, 35, 38, 0.78) 48%, rgba(14, 35, 38, 0.75) 100%),
     linear-gradient(180deg, rgba(14, 35, 38, 0.6) 0%, rgba(14, 35, 38, 0) 30%);
   pointer-events: none;
 }
@@ -260,6 +263,10 @@ ul.way__places { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: var(--spac
   }
   .ways.is-pinned .ways__head { margin-bottom: var(--space-l); }
   .ways.is-pinned .ways__track { overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+  /* While pinned the whole strip must fit one screen, below the header, even
+     on a 768px-tall laptop: the photos give up height, not the captions. */
+  .ways.is-pinned .ways__pin { padding-block: calc(var(--header-h) + var(--space-s)) var(--space-m); }
+  .ways.is-pinned .way .media { aspect-ratio: auto; height: clamp(180px, 100svh - 30rem, 450px); }
 }
 
 /* ---------- How a trip comes together ---------- */
@@ -276,7 +283,8 @@ ul.way__places { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: var(--spac
   margin: 0;
 }
 .process__body { grid-column: 7 / span 6; }
-.process__title { margin: 0; font-size: var(--step-4); }
+/* A notch below --step-4 so the long titles keep to two lines at laptop widths. */
+.process__title { margin: 0; font-size: clamp(2.25rem, 1.2rem + 3.6vw, 5rem); }
 ol.process__steps {
   margin: var(--space-xl) 0 var(--space-l);
   padding: 0;
@@ -315,7 +323,7 @@ ol.process__steps {
   top: calc(var(--header-h) + var(--space-m));
   margin: 0;
 }
-.week__title { margin: 0; font-size: var(--step-4); }
+.week__title { margin: 0; font-size: clamp(2.25rem, 1.2rem + 3.6vw, 5rem); }
 .week__head .lead { margin: var(--space-m) 0 0; }
 .week__timeline { position: relative; margin-top: var(--space-xl); padding-left: 2.5rem; }
 .week__line {
@@ -423,7 +431,7 @@ ol.process__steps {
   align-items: start;
 }
 .calc__intro { grid-column: 1 / span 4; }
-.calc__title { margin: 0; font-size: var(--step-4); }
+.calc__title { margin: 0; font-size: clamp(2.25rem, 1.2rem + 3.6vw, 5rem); }
 .calc__intro .lead { margin: var(--space-m) 0 0; color: var(--foam); }
 .calc__rules { margin: var(--space-l) 0 0; border-top: 1px solid var(--line-light); font-size: var(--step--1); }
 .calc__rules div {
@@ -476,6 +484,7 @@ ol.process__steps {
 .ticket__submit { margin-top: var(--space-l); }
 
 .ticket__stub {
+  container-type: inline-size;
   position: relative;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border-left: 2px dashed rgba(14, 35, 38, 0.35);
@@ -514,7 +523,8 @@ ol.process__steps {
 .calc-result__total {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.8rem + 3vw, 4.5rem);
+  /* Sized to the stub, not the screen, so "$10,276" fits the narrow stub at 1101-1280px. */
+  font-size: clamp(2.25rem, 22cqi, 4.5rem);
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: lining-nums;
@@ -553,16 +563,22 @@ ol.process__steps {
 @media (max-width: 1100px) {
   .hero-planner { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--space-m); }
   .hero-planner__where { grid-column: span 2; }
-  .hero-planner__submit { grid-column: span 2; }
+  .hero-planner__submit { grid-column: span 3; } /* fills the row after Style */
+}
+
+/* Below 1240px the intro and the ticket side by side leave the ticket too
+   narrow, so the intro goes above it in two columns. */
+@media (max-width: 1240px) {
   .calc__intro { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
-  .calc__title, .calc__intro .lead { grid-column: 1; }
-  .calc__rules { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .calc__title, .calc__intro .lead, .calc__nojs { grid-column: 1; }
+  .calc__rules { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
   .ticket { grid-column: 1 / -1; }
 }
 
 @media (max-width: 899px) {
   .home-hero::before {
-    background: linear-gradient(180deg, rgba(14, 35, 38, 0.62) 0%, rgba(14, 35, 38, 0.38) 30%, rgba(14, 35, 38, 0.55) 58%, rgba(14, 35, 38, 0.88) 100%);
+    /* Text runs the full width on phones, over the brightest walls too. */
+    background: linear-gradient(180deg, rgba(14, 35, 38, 0.62) 0%, rgba(14, 35, 38, 0.62) 30%, rgba(14, 35, 38, 0.7) 58%, rgba(14, 35, 38, 0.88) 100%);
   }
   .home-hero__copy,
   .home-hero__meta { grid-column: 1 / -1; }
@@ -619,6 +635,7 @@ ol.process__steps {
 @media (max-width: 700px) {
   .hero-planner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-planner__where,
+  .hero-planner__style,
   .hero-planner__submit { grid-column: 1 / -1; }
 
   .calc__intro { display: block; }

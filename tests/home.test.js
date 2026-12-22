@@ -150,6 +150,101 @@ module.exports = async ({ step, open, assert }) => {
     await context.close();
   });
 
+  await step("calculator: the lines shown always add up to the total shown", async () => {
+    const { page, context } = await open("/index.html", { reducedMotion: "reduce" });
+    const cases = [
+      { destination: "bali", travelers: 3, days: 3, style: "luxury", season: "off", flights: false, insurance: false },
+      { destination: "iceland", travelers: 1, days: 9, style: "ultra", season: "peak", flights: true, insurance: true },
+      { destination: "tokyo", travelers: 7, days: 13, style: "classic", season: "off", flights: false, insurance: true },
+    ];
+    const num = (t) => Number(t.replace(/[^0-9]/g, "")) || 0;
+    for (const c of cases) {
+      await fillCalculator(page, c);
+      const shown = await page.evaluate(() => ({
+        total: document.querySelector("#calc-result .calc-result__total .sr-only").textContent,
+        lines: [...document.querySelectorAll("#calc-result .calc-result__lines dd")].map((dd) => dd.textContent),
+      }));
+      const sum = shown.lines.reduce((a, t) => a + num(t), 0);
+      assert.equal(num(shown.total), sum, `${c.destination}: ${shown.lines.join(" + ")} = ${shown.total}`);
+    }
+    await context.close();
+  });
+
+  await step("calculator: an unchanged estimate is not redrawn (no repeat announcement)", async () => {
+    const { page, context } = await open("/index.html", { reducedMotion: "reduce" });
+    await fillCalculator(page, { destination: "paris" });
+    await page.evaluate(() => {
+      window.__redraws = 0;
+      new MutationObserver(() => { window.__redraws += 1; })
+        .observe(document.getElementById("calc-result"), { childList: true });
+    });
+    // A select fires both input and change; re-choosing the same value must not redraw.
+    await page.selectOption("#destination", "paris");
+    await page.dispatchEvent("#style", "change");
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => window.__redraws), 0);
+    await page.selectOption("#destination", "dubai");
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => window.__redraws), 1, "a real change redraws once");
+    await context.close();
+  });
+
+  await step("hero planner: focus follows the scroll to the calculator", async () => {
+    const { page, context } = await open("/index.html");
+    await page.selectOption("#hp-destination", "tokyo");
+    await page.focus('#hero-planner button[type="submit"]');
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "calc-title", "focus on the calculator heading");
+    await context.close();
+  });
+
+  await step("hero planner with 'Any of the nine' asks for a place without an error", async () => {
+    const { page, context } = await open("/index.html");
+    await page.selectOption("#hp-destination", "");
+    await page.click('#hero-planner button[type="submit"]');
+    await page.waitForTimeout(300);
+    const state = await page.evaluate(() => ({
+      focus: document.activeElement.id,
+      isError: document.getElementById("calc-result").classList.contains("is-error"),
+      invalid: [...document.querySelectorAll('#calculator-form [aria-invalid="true"]')].map((el) => el.id),
+      text: document.getElementById("calc-result").textContent.trim(),
+    }));
+    assert.equal(state.focus, "destination", "focus goes to the place still to choose");
+    assert.equal(state.isError, false, "not shown as an error");
+    assert.deepEqual(state.invalid, [], "no field marked invalid");
+    assert.match(state.text, /^Choose a destination/);
+    await context.close();
+  });
+
+  await step("testimonials: keyboard focus stays on an arrow when one end is reached", async () => {
+    const { page, context } = await open("/index.html", { reducedMotion: "reduce" });
+    await page.locator(".voices__next").scrollIntoViewIfNeeded();
+    await page.focus(".voices__next");
+    for (let i = 0; i < 12; i += 1) {
+      if (await page.locator(".voices__next").isDisabled()) break;
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(150);
+    }
+    assert.equal(await page.locator(".voices__next").isDisabled(), true, "reached the end");
+    assert.ok(await page.evaluate(() => document.activeElement.classList.contains("voices__prev")), "focus moved to the previous arrow");
+    await context.close();
+  });
+
+  await step("hero slideshow: hidden slides load one at a time, and not at all when paused", async () => {
+    const reduced = await open("/index.html", { reducedMotion: "reduce" });
+    await reduced.page.waitForTimeout(1500);
+    const pending = await reduced.page.$$eval(".home-hero__slide", (imgs) => imgs.filter((img) => img.dataset.src).length);
+    assert.equal(pending, 3, "reduced motion: the three later slides stay unloaded");
+    await reduced.context.close();
+
+    const { page, context } = await open("/index.html");
+    await page.waitForTimeout(2500);
+    const loaded = await page.$$eval(".home-hero__slide", (imgs) => imgs.map((img) => !img.dataset.src));
+    assert.deepEqual(loaded, [true, true, false, false], "only the next slide is fetched ahead");
+    await context.close();
+  });
+
   await step("hero slideshow can be paused and resumed", async () => {
     const { page, context } = await open("/index.html");
     const toggle = page.locator(".hero-toggle");

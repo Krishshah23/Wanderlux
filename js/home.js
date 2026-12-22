@@ -9,11 +9,18 @@
   const motion = root.classList.contains("motion-ready") && window.gsap && window.ScrollTrigger;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function scrollToCalculator() {
+  // Scrolls to the calculator and moves keyboard focus with the view, so the
+  // next Tab continues from there. ready = the estimate is shown; otherwise
+  // focus goes to the field that still needs an answer.
+  function scrollToCalculator(ready) {
     const target = document.getElementById("trip-calculator");
     if (!target) return;
     if (WL.scrollTo) WL.scrollTo(target);
     else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    const field = target.querySelector('#calculator-form [aria-invalid="true"]')
+      || document.getElementById("destination");
+    const focusTarget = ready ? document.getElementById("calc-title") : field;
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
   }
 
   // ---------- Hero slideshow ----------
@@ -44,15 +51,23 @@
       if (reduceMotion && running()) timer = window.setTimeout(next, SLIDE_MS);
     }
 
-    // Load the other slides once the first one is on screen.
-    const loadRest = () => slides.forEach((img) => {
+    // Slides after the first load one at a time, just before they are needed,
+    // and not at all while the show is paused (or under reduced motion).
+    let pageLoaded = document.readyState === "complete";
+    const load = (img) => {
       if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute("data-srcset"); }
       if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
-    });
-    if (document.readyState === "complete") loadRest();
-    else window.addEventListener("load", loadRest, { once: true });
+    };
+    const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 2000 }) : window.setTimeout(fn, 200));
+    const preloadNext = () => {
+      if (!pageLoaded || !playing) return;
+      const upcoming = slides[(index + 1) % slides.length];
+      idle(() => load(upcoming));
+    };
+    if (!pageLoaded) window.addEventListener("load", () => { pageLoaded = true; preloadNext(); }, { once: true });
 
     function render() {
+      load(slides[index]); // in case it was skipped while paused
       slides.forEach((img, i) => img.classList.toggle("is-active", i === index));
       captions.forEach((cap, i) => { cap.hidden = i !== index; cap.classList.toggle("is-active", i === index); });
       bars.forEach((bar, i) => {
@@ -64,6 +79,7 @@
         if (bars[index]) bars[index].classList.add("is-running");
       });
       schedule();
+      preloadNext();
     }
 
     function syncState() {
@@ -85,6 +101,7 @@
     toggle.addEventListener("click", () => {
       playing = !playing;
       syncState();
+      preloadNext(); // pressing Play fetches the next slide; it shows 7 s later
     });
 
     if ("IntersectionObserver" in window) {
@@ -103,15 +120,16 @@
   if (planner) {
     planner.addEventListener("submit", (event) => {
       event.preventDefault();
+      let ready = false;
       if (window.WLCalculator) {
-        window.WLCalculator.fill({
+        ready = window.WLCalculator.fill({
           destination: planner.elements["hp-destination"].value,
           travelers: planner.elements["hp-travelers"].value,
           days: planner.elements["hp-days"].value,
           style: planner.elements["hp-style"].value,
         });
       }
-      scrollToCalculator();
+      scrollToCalculator(ready);
     });
   }
 
@@ -120,13 +138,13 @@
     link.addEventListener("click", (event) => {
       if (!window.WLCalculator) return; // plain anchor link still works
       event.preventDefault();
-      window.WLCalculator.fill({
+      const ready = window.WLCalculator.fill({
         destination: link.dataset.destination,
         days: link.dataset.days,
         travelers: link.dataset.travelers,
         style: link.dataset.style,
       });
-      scrollToCalculator();
+      scrollToCalculator(ready);
     });
   });
 
@@ -134,7 +152,20 @@
   (function atlas() {
     const rows = [...document.querySelectorAll(".atlas__row")];
     if (!rows.length) return;
-    const activate = (row) => rows.forEach((r) => r.classList.toggle("is-active", r === row));
+    // Only the first photo ships at full size. The others start as small
+    // files (all a phone's thumbnails need) and get their large sizes the
+    // first time their row is shown, so a desktop visit doesn't fetch nine
+    // full-screen photos for one visible background.
+    const upgrade = (row) => {
+      const img = row.querySelector(".atlas__media img[data-srcset]");
+      if (!img) return;
+      img.srcset = img.dataset.srcset;
+      img.removeAttribute("data-srcset");
+    };
+    const activate = (row) => {
+      upgrade(row);
+      rows.forEach((r) => r.classList.toggle("is-active", r === row));
+    };
     rows.forEach((row) => {
       row.addEventListener("pointerenter", () => activate(row));
       row.addEventListener("focus", () => activate(row));
@@ -155,8 +186,13 @@
     };
     const update = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
+      const atStart = track.scrollLeft <= 2;
+      const atEnd = track.scrollLeft >= max;
+      // A disabled button drops keyboard focus to <body>; hand it to the other arrow first.
+      if (atStart && document.activeElement === prev && !atEnd) next.focus();
+      if (atEnd && document.activeElement === next && !atStart) prev.focus();
+      prev.disabled = atStart;
+      next.disabled = atEnd;
     };
     const move = (dir) => track.scrollBy({ left: dir * step(), behavior: reduceMotion ? "auto" : "smooth" });
 
