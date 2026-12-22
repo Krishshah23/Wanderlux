@@ -51,7 +51,8 @@ module.exports = async ({ step, open, assert }) => {
       highlights: el.querySelectorAll(".dest-card__highlights li").length,
       priceText: (el.querySelector(".dest-card__price") || {}).textContent || "",
       button: (el.querySelector("button.itinerary-btn") || {}).textContent || "",
-      pressed: (el.querySelector("button.itinerary-btn") || { getAttribute: () => null }).getAttribute("aria-pressed"),
+      label: (el.querySelector("button.itinerary-btn") || { getAttribute: () => null }).getAttribute("aria-label"),
+      pressed: (el.querySelector("button.itinerary-btn") || { hasAttribute: () => true }).hasAttribute("aria-pressed"),
     })));
     assert.equal(cards.length, 9, "number of .dest-card");
     PLACES.forEach((place, i) => {
@@ -66,7 +67,8 @@ module.exports = async ({ step, open, assert }) => {
       assert.equal(card.highlights, 3, `${place.key} has three highlights`);
       assert.match(card.priceText.replace(/\s+/g, " "), new RegExp(`From \\$${place.price} a day`), `${place.key} price line`);
       assert.equal(card.button.trim(), "Add to itinerary", `${place.key} button text`);
-      assert.equal(card.pressed, "false", `${place.key} button aria-pressed`);
+      assert.equal(card.pressed, false, `${place.key} button is not a toggle (it opens the itinerary once saved)`);
+      assert.equal(card.label, `Add to itinerary: ${place.name}`, `${place.key} button names its place`);
     });
     assert.equal((await page.textContent(".dest-results")).trim(), "Showing 9 of 9 places");
     assert.equal(await page.getAttribute(".dest-results", "aria-live"), "polite", "results line is a polite live region");
@@ -171,7 +173,9 @@ module.exports = async ({ step, open, assert }) => {
     await bali.click();
     assert.equal(await count(page), "1");
     assert.equal((await bali.textContent()).trim(), "In your itinerary");
-    assert.equal(await bali.getAttribute("aria-pressed"), "true");
+    assert.equal(await bali.getAttribute("aria-label"), "In your itinerary: Bali, open itinerary");
+    assert.equal(await bali.getAttribute("aria-haspopup"), "dialog");
+    assert.equal(await bali.getAttribute("aria-controls"), "itinerary-drawer");
     const announced = await page.$$eval('[aria-live="polite"], [role="status"]', (els) => els.map((el) => el.textContent.trim()));
     assert.ok(announced.includes("Bali added to your itinerary."), `announcement, got ${JSON.stringify(announced)}`);
     // The second click opens the drawer instead of adding Bali again.
@@ -183,7 +187,7 @@ module.exports = async ({ step, open, assert }) => {
     assert.deepEqual(JSON.parse(await stored(page)), [{ name: "Bali", theme: "wellness", price: 260 }]);
     await page.reload({ waitUntil: "load" });
     assert.equal(await count(page), "1", "count after reload");
-    assert.equal(await page.getAttribute("#bali .itinerary-btn", "aria-pressed"), "true");
+    assert.equal(await page.getAttribute("#bali .itinerary-btn", "aria-haspopup"), "dialog", "still saved after reload");
     await context.close();
   });
 
@@ -200,7 +204,8 @@ module.exports = async ({ step, open, assert }) => {
     assert.equal(await page.$$eval("#itinerary-list li", (els) => els.length), 0);
     assert.ok(await page.isVisible("#itinerary-empty"), "empty state shown");
     assert.ok(await page.evaluate(() => document.getElementById("itinerary-drawer").contains(document.activeElement)), "focus stays in the drawer");
-    assert.equal(await page.getAttribute("#paris .itinerary-btn", "aria-pressed"), "false");
+    assert.equal(await page.getAttribute("#paris .itinerary-btn", "aria-label"), "Add to itinerary: Paris");
+    assert.equal(await page.getAttribute("#paris .itinerary-btn", "aria-haspopup"), null);
     await context.close();
   });
 

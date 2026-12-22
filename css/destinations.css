@@ -23,13 +23,14 @@
   color: var(--salt);
 }
 
-/* The Maldives aerial is bright turquoise right where the intro sits, so the
-   shared scrim leaves the text near 3.3:1. A deeper lower half brings it past
-   the 4.5:1 that body text needs, and the top of the photo stays bright. */
+/* The reef and the white sandbank are bright where the title and intro sit, so
+   the shared scrim is too light for them. This deeper lower two thirds keeps the
+   intro above 6:1 and the title above 3.5:1 (10th percentile of the pixels behind
+   the letters, 360 to 1920px), while the top of the photo stays bright. */
 .dest-hero .page-hero__media::after {
   background:
     linear-gradient(to bottom, rgba(14, 35, 38, 0.5) 0%, rgba(14, 35, 38, 0) 28%),
-    linear-gradient(to top, rgba(14, 35, 38, 0.9) 0%, rgba(14, 35, 38, 0.62) 50%, rgba(14, 35, 38, 0) 88%);
+    linear-gradient(to top, rgba(14, 35, 38, 0.9) 0%, rgba(14, 35, 38, 0.66) 50%, rgba(14, 35, 38, 0.32) 72%, rgba(14, 35, 38, 0) 92%);
 }
 
 @media (max-width: 900px) {
@@ -49,6 +50,13 @@
 /* main.js slides the header away while scrolling down; the toolbar follows it up
    so the controls stay in reach without leaving a gap. */
 .site-header.is-hidden ~ main .dest-toolbar { top: 0; }
+
+/* Short screens (a laptop at 400% zoom, a phone held sideways): header and
+   toolbar together would cover most of the view, so the toolbar scrolls away.
+   js/destinations.js reads this to stop allowing for it when scrolling. */
+@media (max-height: 500px) {
+  .dest-toolbar { position: static; }
+}
 
 /* Without JavaScript none of these controls work, so they are not shown. */
 html:not(.js) .dest-toolbar,
@@ -126,15 +134,20 @@ html:not(.js) .dest-card__clock { display: none; }
   gap: 0.4rem;
   min-width: 0;
   margin-left: calc(-1 * var(--gutter));
-  padding: 0.25rem 1.5rem 0.25rem var(--gutter); /* room for focus rings */
+  /* Room for focus rings; the wide end lets the last chip scroll clear of the fade. */
+  padding: 0.25rem 3rem 0.25rem var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gutter); /* snap chips to the text edge, not the screen edge */
+  /* Snap chips to the text edge; the end padding clears the fade below. */
+  scroll-padding-inline: var(--gutter) 2.75rem;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
 }
 .dest-themes::-webkit-scrollbar { display: none; }
+/* While a chip has keyboard focus, snapping would pull it back under the fade
+   at the strip's end; the padding keeps the whole chip and its ring in view. */
+.dest-themes:focus-within { scroll-snap-type: none; }
 .dest-themes .chip { flex: none; min-height: 2.75rem; scroll-snap-align: start; }
 
 .dest-toggle {
@@ -196,7 +209,9 @@ html:not(.js) .dest-card__clock { display: none; }
 /* Wide screens: everything on one line. */
 @media (min-width: 1320px) {
   .dest-toolbar__inner {
-    grid-template-columns: minmax(13rem, 19rem) 1fr auto auto;
+    /* The chips keep their width; the search box gives way instead, so "City"
+       never runs under the Sort label between 1320 and 1360px. */
+    grid-template-columns: minmax(13rem, 19rem) minmax(max-content, 1fr) max-content max-content;
     grid-template-areas: "search themes sort toggle";
   }
 }
@@ -204,7 +219,12 @@ html:not(.js) .dest-card__clock { display: none; }
 /* ---------- Results line and list ---------- */
 .dest-index { padding-bottom: var(--space-section); }
 
-.dest-results {
+/* The count on the left, what the prices mean on the right (stacked on phones). */
+.dest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
   padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2.5rem, 5vw, 4.5rem);
   font-size: var(--step--1);
   color: var(--slate);
@@ -301,7 +321,7 @@ html:not(.js) .dest-card__clock { display: none; }
   margin-left: auto;
 }
 /* Saved: filled ink, so the state reads at a glance as well as in the label. */
-.dest-card .itinerary-btn[aria-pressed="true"] {
+.dest-card .itinerary-btn.is-saved {
   --btn-bg: var(--abyss);
   --btn-fg: var(--salt);
   --btn-hover-bg: var(--lagoon-2);

@@ -33,8 +33,18 @@
 
   const price = (card) => Number(card.dataset.price);
 
+  // On short screens (zoomed in, landscape phones) the toolbar scrolls away with
+  // the page instead of sticking, so it only covers content while it is sticky.
+  const toolbarSticks = () => getComputedStyle(toolbar).position === "sticky";
+
   // Height of what is pinned to the top of the screen, so scrolled-to content isn't hidden under it.
-  const stickyOffset = () => (header ? header.offsetHeight : 0) + toolbar.offsetHeight + 16;
+  const stickyOffset = () => (header ? header.offsetHeight : 0) + (toolbarSticks() ? toolbar.offsetHeight : 0) + 16;
+
+  // Bottom edge, on screen, of whatever is pinned over the top of the page.
+  const pinnedBottom = () => {
+    if (toolbarSticks()) return toolbar.getBoundingClientRect().bottom;
+    return header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  };
 
   // ---------- Search, filter and sort ----------
 
@@ -82,7 +92,7 @@
 
   // After a change made while scrolled down the list, bring its first card back into view.
   function showResultsTop() {
-    if (results.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom) {
+    if (results.getBoundingClientRect().top < pinnedBottom()) {
       WL.scrollTo(results, { offset: -stickyOffset() });
     }
   }
@@ -104,6 +114,19 @@
   chips.forEach((chip) => chip.addEventListener("click", () => {
     setTheme(chip.dataset.themeFilter);
     update();
+  }));
+  // On phones the chips scroll sideways under a fade. Focus alone does not move
+  // a chip that is already partly on screen, so bring it fully clear of the fade
+  // (the strip's scroll-padding sets how far). Only the strip scrolls.
+  chips.forEach((chip) => chip.addEventListener("focus", () => {
+    const strip = chip.parentElement;
+    const chipBox = chip.getBoundingClientRect();
+    const stripBox = strip.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(strip).scrollPaddingRight) || 0;
+    const overRight = chipBox.right - (stripBox.right - pad);
+    const overLeft = (stripBox.left + (parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0)) - chipBox.left;
+    if (overRight > 0) strip.scrollBy({ left: overRight, behavior: "auto" });
+    else if (overLeft > 0) strip.scrollBy({ left: -overLeft, behavior: "auto" });
   }));
 
   resetButton.addEventListener("click", () => {
@@ -174,7 +197,7 @@
     if (item.price) {
       const rate = document.createElement("p");
       rate.className = "dest-drawer__meta";
-      rate.textContent = `From $${item.price.toLocaleString("en-US")} a day`;
+      rate.textContent = `From $${item.price.toLocaleString("en-US")} a day per traveler`;
       li.append(rate);
     }
 
@@ -198,9 +221,23 @@
 
     cards.forEach((card) => {
       const button = card.querySelector(".itinerary-btn");
-      const saved = isSaved(card.dataset.name);
-      button.setAttribute("aria-pressed", String(saved));
+      const name = card.dataset.name;
+      const saved = isSaved(name);
+      button.classList.toggle("is-saved", saved);
       button.textContent = saved ? "In your itinerary" : "Add to itinerary";
+      // Names start with the visible text (label in name) and add the place,
+      // so the nine buttons can be told apart in a list of buttons.
+      if (saved) {
+        // Once saved, the button opens the drawer rather than toggling, so it
+        // is announced as a dialog opener, not as a pressed button.
+        button.setAttribute("aria-label", `In your itinerary: ${name}, open itinerary`);
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-controls", drawer.id);
+        if (!button.hasAttribute("aria-expanded")) button.setAttribute("aria-expanded", "false");
+      } else {
+        button.setAttribute("aria-label", `Add to itinerary: ${name}`);
+        ["aria-haspopup", "aria-controls", "aria-expanded"].forEach((attr) => button.removeAttribute(attr));
+      }
     });
   }
 
@@ -241,6 +278,15 @@
   });
 
   toggle.addEventListener("click", () => WL.openDrawer(drawer, toggle));
+
+  // main.js marks the opener aria-expanded="false" on close. If that place was
+  // removed while the drawer was open, its button adds again and opens nothing.
+  drawer.addEventListener("wl:drawer-close", () => {
+    cards.forEach((card) => {
+      const button = card.querySelector(".itinerary-btn");
+      if (!button.classList.contains("is-saved")) button.removeAttribute("aria-expanded");
+    });
+  });
 
   clearButton.addEventListener("click", () => {
     itinerary = [];

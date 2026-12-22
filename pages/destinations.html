@@ -67,18 +67,20 @@
   <main id="main" tabindex="-1">
     <section class="page-hero dest-hero" aria-labelledby="page-title">
       <div class="page-hero__media">
-        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80"
-             srcset="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80 1200w,
-                     https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=80 1800w,
-                     https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2400&q=80 2400w"
-             sizes="100vw" alt="" width="2400" height="1600" data-parallax="0.6" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=2400&q=80"
+             srcset="https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80 1200w,
+                     https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1800&q=80 1800w,
+                     https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=2400&q=80 2400w"
+             sizes="100vw" width="2400" height="1348"
+             alt="Aerial view of overwater villas at the end of a jetty, beside a white sandbank and a turquoise reef"
+             data-parallax="0.6" fetchpriority="high">
       </div>
       <div class="container">
         <div class="page-hero__inner">
           <h1 class="page-hero__title" id="page-title" data-split="hero">Destinations</h1>
           <p class="page-hero__intro">Nine places, each planned by someone on our team who has been. Compare daily rates, filter by the kind of trip you want and save a shortlist for your first call.</p>
         </div>
-        <p class="page-hero__caption caption"><span>Overwater villas, Maldives</span><span class="coords">5.12°N 73.07°E</span></p>
+        <p class="page-hero__caption caption"><span>Overwater villas by a sandbank, Maldives</span><span class="coords">5.12°N 73.07°E</span></p>
       </div>
     </section>
 
@@ -119,7 +121,11 @@
     </div>
 
     <div class="container dest-index">
-      <p class="dest-results" id="dest-results" aria-live="polite">Showing 9 of 9 places</p>
+      <div class="dest-meta">
+        <p class="dest-results" id="dest-results" aria-live="polite">Showing 9 of 9 places</p>
+        <!-- Kept out of the live region above, which is rewritten on every filter. -->
+        <p class="dest-basis">Prices are per traveler, per day, for a classic trip in regular season.</p>
+      </div>
 
       <div class="dest-list" id="dest-list">
           <article class="dest-card" id="santorini" data-key="santorini" data-name="Santorini" data-theme="island" data-price="340" aria-labelledby="santorini-name">
@@ -147,7 +153,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$340</strong> a day</p>
                 <span class="tag">Island</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -177,7 +183,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$480</strong> a day</p>
                 <span class="tag">Island</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -207,7 +213,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$400</strong> a day</p>
                 <span class="tag">Nature</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -237,7 +243,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$260</strong> a day</p>
                 <span class="tag">Wellness</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -267,7 +273,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$340</strong> a day</p>
                 <span class="tag">Adventure</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -297,7 +303,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$300</strong> a day</p>
                 <span class="tag">City</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -327,7 +333,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$310</strong> a day</p>
                 <span class="tag">Nature</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -357,7 +363,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$360</strong> a day</p>
                 <span class="tag">City</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -387,7 +393,7 @@
               <div class="dest-card__foot">
                 <p class="dest-card__price">From <strong>$280</strong> a day</p>
                 <span class="tag">City</span>
-                <button class="btn btn--sm btn--ghost itinerary-btn" type="button" aria-pressed="false">Add to itinerary</button>
+                <button class="btn btn--sm btn--ghost itinerary-btn" type="button">Add to itinerary</button>
               </div>
             </div>
           </article>
@@ -418,7 +424,7 @@
       <ul class="dest-drawer__list" id="itinerary-list"></ul>
     </div>
     <div class="drawer__foot">
-      <p class="dest-drawer__note">A planner prices the whole trip with you on the first call.</p>
+      <p class="dest-drawer__note">Bring this list to your first call. A day-by-day plan with prices follows within 48 hours.</p>
       <a class="btn btn--primary btn--block" href="appointment.html">Plan this trip</a>
       <button class="btn btn--ghost btn--block" type="button" id="clear-itinerary">Clear all</button>
     </div>
